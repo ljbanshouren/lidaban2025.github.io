@@ -8,28 +8,76 @@
   <meta name="theme-color" content="#5e6ad2">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Google Forms approval workflow: email approval + Sheet status</title>
-  <meta name="description" content="Build a Google Forms approval workflow with approval email routing, approve/reject links, Preflight checks, and Google Sheets status tracking.">
-  <link rel="canonical" href="https://formsuite.dev/formflow/google-forms-approval-workflow-guide.html">
+  <title>Supporting guide for a Google Forms approval workflow: email approval and Sheet status</title>
+  <meta name="description" content="Supporting guide for a Google Forms approval workflow: approval email routing, approve/reject links, Preflight checks, and Google Sheets status tracking.">
+  <link rel="canonical" href="https://formsuite.dev/formflow/google-forms-approval-workflow.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="FormSuite">
-  <meta property="og:title" content="Google Forms approval workflow: email approval + Sheet status">
-  <meta property="og:description" content="Build a Google Forms approval workflow with approval emails, approve/reject links, and linked Sheet status.">
-  <meta property="og:url" content="https://formsuite.dev/formflow/google-forms-approval-workflow-guide.html">
+  <meta property="og:title" content="Supporting guide for a Google Forms approval workflow: email approval and Sheet status">
+  <meta property="og:description" content="Supporting guide for a Google Forms approval workflow with approval emails, approve/reject links, and linked Sheet status.">
+  <meta property="og:url" content="https://formsuite.dev/formflow/google-forms-approval-workflow.html">
   <meta property="og:image" content="https://formsuite.dev/social-card.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Google Forms approval workflow: email approval + Sheet status">
-  <meta name="twitter:description" content="Build a Google Forms approval workflow with approval emails, approve/reject links, and linked Sheet status.">
+  <meta name="twitter:title" content="Supporting guide for a Google Forms approval workflow: email approval and Sheet status">
+  <meta name="twitter:description" content="Supporting guide for a Google Forms approval workflow with approval emails, approve/reject links, and linked Sheet status.">
   <meta name="twitter:image" content="https://formsuite.dev/social-card.svg">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "Google Forms approval workflow: email approval and Sheet status",
-      "description": "A guide to turning a Google Form submission into a lightweight approval workflow with reviewer emails and linked response-sheet status.",
+      "headline": "Supporting guide: Google Forms approval workflow with email approval and Sheet status",
+      "description": "A supporting guide to turning a Google Form submission into a lightweight approval workflow with reviewer emails and linked response-sheet status.",
       "author": { "@type": "Organization", "name": "FormSuite" },
       "publisher": { "@type": "Organization", "name": "FormSuite" },
-      "mainEntityOfPage": "https://formsuite.dev/formflow/google-forms-approval-workflow-guide.html"
+      "mainEntityOfPage": "https://formsuite.dev/formflow/google-forms-approval-workflow.html"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I create an approval workflow with Google Forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but Google Forms alone only collects submissions. FormFlow adds reviewer emails, approve/reject decisions, and linked-sheet approval status."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I test with live requests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Start with one internal test response so you can confirm email delivery, decision links, and status tracking before launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I ask for a Marketplace review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask only after Preflight passes, the reviewer email arrives, the approve or reject link works, and the linked Sheet status updates. If anything is unclear, send support context first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is FormFlow a replacement for procurement software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a lightweight Google Forms approval path, not a procurement, expense, ticketing, CRM, legal, or compliance suite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should my first approval form include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Collect requester identity, request details, decision context, and a linked response Sheet. Keep the first version simple enough to test with one reviewer."
+          }
+        }
+      ]
     }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,12 +90,14 @@
     <nav class="nav">
       <a href="../index.html">FormSuite</a>
       <a href="./index.html"><strong>FormFlow</strong></a>
+      <a href="./google-forms-approval-workflow.html">Workflow overview</a>
       <a href="./support.html">Support</a>
     </nav>
 
     <section class="hero">
       <div class="eyebrow">FormFlow guide</div>
-      <h1>Build a Google Forms approval workflow with email approval and Sheet status</h1>
+      <h1>Supporting guide: build a Google Forms approval workflow with email approval and Sheet status</h1>
+      <p>This page is the supporting guide. The primary overview is <a href="./google-forms-approval-workflow.html">Google Forms approval workflow</a>.</p>
       <p>A Google Forms approval workflow routes each submission to a reviewer, sends an approval email, records approve/reject decisions, and updates the linked Google Sheets response file.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formflow_approval_workflow_for_google_fo/1082615279531?utm_source=formsuite&utm_medium=site_cta&utm_campaign=formflow_install&utm_content=google-forms-approval-workflow-guide">Install FormFlow</a>
@@ -156,6 +206,7 @@
     <section class="section">
       <h2>Next steps</h2>
       <ul class="plain-links">
+        <li><a href="./google-forms-approval-workflow.html">Google Forms approval workflow</a><span>Primary overview. This page is the supporting guide.</span></li>
         <li><a href="./index.html">FormFlow overview</a><span>Install path, boundaries, and first-run proof.</span></li>
         <li><a href="./free-google-forms-approval-workflow.html">Free approval workflow</a><span>Start with one form, one approver, one reviewer email, and linked-Sheet status.</span></li>
         <li><a href="./power-automate-approval-workflow-alternative-google-forms.html">Power Automate alternative</a><span>Translate a simple Microsoft Forms approval into a Google Forms path.</span></li>
