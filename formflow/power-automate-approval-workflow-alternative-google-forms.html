@@ -51,6 +51,11 @@
           "@type": "Question",
           "name": "Is FormFlow an enterprise workflow platform?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. FormFlow is for lightweight Google Forms approval workflows. It is not a full procurement, expense, compliance, ticketing, CRM, or legal approval platform." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a google forms approval workflow cover here?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A google forms approval workflow routes a submission to one approver, collects the decision by email, and writes the status back to the linked Sheet. FormFlow sends the approval request to one internal reviewer, and the linked response Sheet records Pending, Approved, or Rejected next to the response row." }
         }
       ]
     }
@@ -165,11 +170,22 @@
     </section>
 
     <section class="section">
+      <h2>A google forms approval workflow with one approver</h2>
+      <p>A google forms approval workflow on this page is the small replacement path: route a submission to one approver, collect the decision by email, and write the status back to the linked Sheet. FormFlow sends the approval request to one internal reviewer, the reviewer approves or rejects from email, and the linked response Sheet records Pending, Approved, or Rejected next to the response row.</p>
+      <ul class="plain-links">
+        <li><a href="/formflow/index.html">FormFlow hub</a><span>Open the FormFlow overview for the one-reviewer email path and linked-Sheet status.</span></li>
+        <li><a href="/formflow/approve-reject-google-forms-responses-by-email.html">Approve or reject by email</a><span>See how the reviewer email and decision link record the outcome.</span></li>
+        <li><a href="/formflow/form-approvals-alternative.html">Form Approvals alternative</a><span>Related page for a lightweight approve or reject path with email decisions and Sheet status.</span></li>
+      </ul>
+    </section>
+
+    <section class="section">
       <h2>FAQ</h2>
       <div class="faq-panel">
         <details><summary><strong>Can Google Forms replace a Power Automate approval flow?</strong></summary><p>Google Forms can replace the intake part. A lightweight approval path also needs reviewer email, decision handling, and linked-Sheet status tracking.</p></details>
         <details><summary><strong>Should I migrate a complex approval process first?</strong></summary><p>No. Start with one small approval path and prove the first-run chain before moving complex workflows.</p></details>
         <details><summary><strong>When should I leave a Marketplace review?</strong></summary><p>Only after Preflight passes, the reviewer email arrives, the decision link works, and the linked Sheet status updates.</p></details>
+        <details><summary><strong>What does a google forms approval workflow cover here?</strong></summary><p>A google forms approval workflow routes a submission to one approver, collects the decision by email, and writes the status back to the linked Sheet. It uses Google Forms for the request, one internal reviewer email for the approve or reject decision, and the linked response Sheet for Pending, Approved, or Rejected.</p></details>
       </div>
     </section>
 
