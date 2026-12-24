@@ -213,5 +213,192 @@
     </footer>
   </div>
   <script src="/formsuite-tracking.js" defer data-endpoint="https://script.google.com/macros/s/AKfycby2VDJIP5BxDK2oF6-pbQzmSeQgzVnRWEg2uf5W9HX_-7H8r366ZCluO7cfsru-iTtgkQ/exec"></script>
+  <script>
+  (function () {
+    'use strict';
+    var analyticsTags = {
+      ga4: 'G-RBX2RZRXKC',
+      plausible: {
+        src: 'https://plausible.shipsolo.io/js/script.js',
+        domain: 'formsuite.dev'
+      }
+    };
+    var isProduction = location.hostname === 'formsuite.dev' || location.hostname === 'www.formsuite.dev';
+
+    function configuredMode() {
+      var cfg = window.__SHIPSITE_SITE_CONFIG__ || window.__shipsiteSiteConfig || {};
+      if (cfg.runtimePrivacy && cfg.runtimePrivacy.analytics) return cfg.runtimePrivacy.analytics;
+      if (window.runtimePrivacy && window.runtimePrivacy.analytics) return window.runtimePrivacy.analytics;
+      if (window.__shipsiteAnalyticsMode) return window.__shipsiteAnalyticsMode;
+      return 'aggregate';
+    }
+
+    function measurementAllowed() {
+      if (navigator.globalPrivacyControl === true) return false;
+      if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return false;
+      var mode = configuredMode();
+      if (mode === 'none') return false;
+      if (mode === 'session') {
+        return window.__shipsiteConsent === true || document.documentElement.getAttribute('data-shipsite-consent') === 'true';
+      }
+      return true;
+    }
+
+    function existingScript(match) {
+      var scripts = document.getElementsByTagName('script');
+      for (var i = 0; i < scripts.length; i++) {
+        if (scripts[i].src && scripts[i].src.indexOf(match) !== -1) return scripts[i];
+      }
+      return null;
+    }
+
+    function gaConfigured(id) {
+      var layer = window.dataLayer || [];
+      for (var i = 0; i < layer.length; i++) {
+        var entry = layer[i];
+        if (entry && entry[0] === 'config' && entry[1] === id) return true;
+      }
+      return false;
+    }
+
+    function loadVendors() {
+      if (!isProduction || !measurementAllowed()) return;
+
+      if (analyticsTags.ga4) {
+        window.dataLayer = window.dataLayer || [];
+        if (typeof window.gtag !== 'function') {
+          window.gtag = function () { window.dataLayer.push(arguments); };
+        }
+        if (!window.__shipsiteGaInitialized) {
+          var gaScript = existingScript('googletagmanager.com/gtag/js');
+          if (!gaScript) {
+            gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(analyticsTags.ga4);
+            document.head.appendChild(gaScript);
+          }
+          if (!gaConfigured(analyticsTags.ga4)) {
+            window.gtag('js', new Date());
+            window.gtag('config', analyticsTags.ga4, { send_page_view: false });
+          }
+          window.__shipsiteGaInitialized = true;
+        }
+      }
+
+      if (analyticsTags.plausible && analyticsTags.plausible.src && analyticsTags.plausible.domain) {
+        if (typeof window.plausible !== 'function') {
+          window.plausible = function () {
+            window.plausible.q = window.plausible.q || [];
+            window.plausible.q.push(arguments);
+          };
+        }
+        if (!existingScript(analyticsTags.plausible.src)) {
+          var plausibleScript = document.createElement('script');
+          plausibleScript.defer = true;
+          plausibleScript.setAttribute('data-domain', analyticsTags.plausible.domain);
+          plausibleScript.src = analyticsTags.plausible.src;
+          document.head.appendChild(plausibleScript);
+        }
+      }
+    }
+
+    function postEvent(name, path, props, sid) {
+      var body = JSON.stringify({ name: name, path: path, props: props || {}, sid: sid || '' });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/_site/events', blob)) return;
+        }
+      } catch (e) {}
+      try {
+        fetch('/api/_site/events', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: body,
+          keepalive: true,
+          credentials: 'same-origin'
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    function track(name, props) {
+      if (!measurementAllowed()) return;
+      var payload = {};
+      if (props && typeof props === 'object' && !Array.isArray(props)) {
+        for (var key in props) {
+          if (Object.prototype.hasOwnProperty.call(props, key)) payload[key] = props[key];
+        }
+      }
+      if (navigator.webdriver === true) payload.probe = 1;
+      var path = location.pathname || '/';
+      window.__shipsiteEvents = window.__shipsiteEvents || [];
+      window.__shipsiteEvents.push({ name: name, path: path, at: new Date().toISOString() });
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', name, payload);
+      } catch (e) {}
+      try {
+        if (typeof window.plausible === 'function') window.plausible(name, { props: payload });
+      } catch (e) {}
+      try {
+        if (typeof window.clarity === 'function') {
+          window.clarity('event', name);
+          window.clarity('set', 'funnel_step', name);
+        }
+      } catch (e) {}
+      postEvent(name, path, payload, '');
+    }
+
+    loadVendors();
+
+    window.addEventListener('shipsite:analytics-consent', function (event) {
+      window.__shipsiteConsent = event && event.detail === true;
+      if (window.__shipsiteConsent) loadVendors();
+    });
+
+    if (measurementAllowed()) {
+      var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+      var isReload = nav && nav.type === 'reload';
+      var externalReferrer = '';
+      var sameHostReferrer = false;
+      if (document.referrer) {
+        try {
+          var refUrl = new URL(document.referrer);
+          if (refUrl.hostname && refUrl.hostname !== location.hostname) externalReferrer = refUrl.hostname;
+          else sameHostReferrer = true;
+        } catch (e) {
+          sameHostReferrer = true;
+        }
+      }
+      var entrance = !isReload && !sameHostReferrer;
+      var pageProps = {};
+      if (entrance) {
+        pageProps.entrance = true;
+        if (externalReferrer) pageProps.referrer = externalReferrer;
+        try {
+          var params = new URLSearchParams(location.search);
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (key) {
+            var value = params.get(key);
+            if (value && /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(value)) pageProps[key] = value;
+          });
+        } catch (e) {}
+      }
+      if (!window.__shipsitePageViewSent) {
+        window.__shipsitePageViewSent = true;
+        track('page_view', pageProps);
+      }
+
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var control = target.closest('a[href*=creem], [data-shipsite-cta]');
+        if (!control) return;
+        var props = { moment: control.getAttribute('data-shipsite-moment') || 'page' };
+        var offer = control.getAttribute('data-shipsite-offer');
+        if (offer && /^[a-z0-9][a-z0-9_.-]{0,39}$/i.test(offer)) props.offer_id = offer;
+        track('cta_click', props);
+      });
+    }
+  })();
+  </script>
 </body>
 </html>
