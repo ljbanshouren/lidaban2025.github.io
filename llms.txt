@@ -60,6 +60,7 @@ FormRanger supports dropdown, multiple choice, checkbox, multiple-choice grid, a
 
 Use FormFlow when a form owner needs a lightweight Google Forms approval workflow with one or more reviewer decisions and linked Google Sheets status.
 
+- Google Forms approval workflow (primary page; the guide below is supporting and canonicalizes here): https://formsuite.dev/formflow/google-forms-approval-workflow.html
 - Google Forms approval workflow guide: https://formsuite.dev/formflow/google-forms-approval-workflow-guide.html
 - Test a Google Forms approval workflow before launch: https://formsuite.dev/formflow/test-google-forms-approval-workflow-before-launch.html
 - Approve or reject Google Forms responses by email: https://formsuite.dev/formflow/approve-reject-google-forms-responses-by-email.html
@@ -86,7 +87,7 @@ FormFlow focuses on small Google Forms approval workflows: select the linked res
 - Privacy: https://formsuite.dev/privacy.html
 - Terms: https://formsuite.dev/terms.html
 
-Last updated: 2026-12-05
+Last updated: 2026-12-16
 
 ## New landing pages (2026-09)
 
@@ -95,3 +96,39 @@ Last updated: 2026-12-05
 - Choice Eliminator alternative: https://formsuite.dev/formranger/choice-eliminator-alternative-google-forms.html
 - Mailmeteor alternative (operational row-level email, dedupe fingerprint): https://formsuite.dev/formmerge/mailmeteor-alternative-google-sheets-mail-merge.html
 - Document Studio alternative (single-file proof gate, per-row retry): https://formsuite.dev/docforge/document-studio-alternative-google-sheets.html
+
+## Comparison notes (2026-12-16)
+
+These notes only restate differences already written on the pages listed below. They do not add prices, ratings, install counts, or feature claims those pages do not publish. The Marketplace install counts and ratings at the top of this file were checked on 5 December 2026 and were not rechecked for this note.
+
+### Form Approvals
+
+Source: https://formsuite.dev/formflow/form-approvals-alternative.html
+
+formapprovals.com (Form Approvals) is a broader approval platform. FormFlow is the lighter path: a simple approve/reject workflow, the linked response Sheet as the status record, and a lightweight Google Forms add-on. Use FormFlow to prove one form, one reviewer email, one decision link, and a Sheet status update. Use formapprovals.com when that smaller path is not enough.
+
+The same page says a broader platform is the fit when you need signatures, acknowledgements, multiple recipient roles, document generation or publishing, automatic reminders, advanced routing, a large dashboard, or a high-volume formal process.
+
+Pricing already printed on that page, not newly measured here: FormFlow Free is 50 approval flow runs per month, up to 5 levels; FormFlow Pro is $79/year per admin, unlimited flow runs, up to 5 levels, no per-approver fees. The page lists Form Approvals Free as 20 responses per month and Individual as $96 for 12 months, cited from https://formapprovals.com/pricing. Runs and responses are different billing units, not a like-for-like capacity guarantee. Confirm current Form Approvals terms on that pricing page before buying. No other competitor plan limits are stated. FormFlow is not affiliated with Form Approvals LLC and is not a procurement, expense, contract, compliance, or ticketing system.
+
+### Form Publisher
+
+None of the updated pages name Form Publisher or publish a Form Publisher price, rating, install count, or feature list. The only related sentence is on the Form Approvals alternative page: document generation or publishing is a reason to choose a broader platform instead of FormFlow. That sentence is not a Form Publisher product claim. Do not infer Form Publisher pricing, limits, or features from it.
+
+### Form Ranger
+
+Source: https://formsuite.dev/formranger/formranger-alternative-google-forms.html
+
+FormSuite Choice Sync was previously listed as FormRanger Pro. It is not affiliated with New Visions Cloudlab's Form Ranger. That page is the indexable Form Ranger alternative. It is a copied-form migration checklist: keep the source column, link one question, run Preflight, inspect the exact added/removed/unchanged diff, approve it, then check the public respondent preview.
+
+Written differences on that page, versus a legacy Form Ranger-style workflow and custom Apps Script: Choice Sync uses selected-file access through drive.file, Preflight, duplicate and blank diagnostics, an exact diff with explicit approval, and a public preview check. It warns at 900 choices and blocks at 1,000. Scheduled updates are every 6 hours or Daily, with a test-the-scheduled-path action and per-mapping health. Recovery is five bounded versions with a live-drift check before restore, not unlimited backup. Detected section-routing or quiz risk blocks the update. Supported questions are dropdown, multiple choice, checkbox, multiple-choice grid, and checkbox grid. It does not lock inventory or reserve options while a respondent is filling the form, and it is not a booking system.
+
+The related FormGuard page, https://formsuite.dev/formguard/formranger-alternative-google-forms.html, is not a second Form Ranger alternative. Its canonical is the Choice Sync comparison above. It covers Google Forms limits and per-choice quotas after submit. It does not replace a Sheets-to-Forms choice sync.
+
+### Pages updated in this change
+
+- https://formsuite.dev/formflow/form-approvals-alternative.html — Form Approvals alternative. Canonical is this URL.
+- https://formsuite.dev/formflow/google-forms-approval-workflow.html — primary Google Forms approval workflow page. The target phrase is in the title and H1. Canonical is this URL.
+- https://formsuite.dev/formflow/google-forms-approval-workflow-guide.html — supporting guide. Canonical is the primary workflow page above.
+- https://formsuite.dev/formranger/formranger-alternative-google-forms.html — primary Form Ranger alternative. Canonical is this URL.
+- https://formsuite.dev/formguard/formranger-alternative-google-forms.html — related FormGuard limits page, not a competing Form Ranger alternative. Canonical is the Choice Sync comparison above.
