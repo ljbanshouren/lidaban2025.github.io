@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#5e6ad2">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Google Forms volunteer time slots by available time | FormGuard</title>
-  <meta name="description" content="Google Forms volunteer time slots let people choose an available time. FormGuard removes a full shift after submit and does not promise zero overage or an automatic waitlist.">
+  <title>Set limits for volunteer time slots in Google Forms | FormGuard</title>
+  <meta name="description" content="Set different signup limits for two volunteer shifts in Google Forms. Test which slots stay open after a response and learn what to check when both fill.">
   <link rel="canonical" href="https://formsuite.dev/formguard/google-forms-limit-signups-per-time-slot.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="FormSuite">
-  <meta property="og:title" content="Google Forms volunteer time slots by available time | FormGuard">
-  <meta property="og:description" content="Google Forms volunteer time slots let people choose an available time. FormGuard removes a full shift after submit and does not promise zero overage or an automatic waitlist.">
+  <meta property="og:title" content="Set limits for volunteer time slots in Google Forms | FormGuard">
+  <meta property="og:description" content="Set different signup limits for two volunteer shifts in Google Forms. Test which slots stay open after a response and learn what to check when both fill.">
   <meta property="og:url" content="https://formsuite.dev/formguard/google-forms-limit-signups-per-time-slot.html">
   <meta property="og:image" content="https://formsuite.dev/social-card.svg">
   <link rel="stylesheet" href="../product-inner.css">
@@ -25,13 +25,13 @@
     <main>
       <section class="hero">
         <div class="eyebrow">FormGuard guide</div>
-        <h1>Google Forms volunteer time slots by available time</h1>
-        <p>Google Forms volunteer time slots are for available time, not for closing a named role. People pick a shift that still has room. After a response is submitted, FormGuard updates that option's quota and removes the shift once its capacity is reached.</p>
+        <h1>Set limits for volunteer time slots in Google Forms</h1>
+        <p>Let volunteers choose a shift and remove each time slot when it fills. Start with a copy of the form and check the result from a volunteer’s view.</p>
       </section>
       <section class="grid" style="margin-top:18px;">
         <article class="card">
           <h2>Two volunteer shifts</h2>
-          <p>Use one multiple-choice question. Each choice is a shift name, an available time, and a capacity. For example, Morning shift 09:00-12:00 can take 8 people, and Afternoon shift 13:00-16:00 can take 6.</p>
+          <p>Ask “Which shift can you cover?” in a multiple-choice question. Give each shift a clear time and set its capacity in FormGuard.</p>
           <ul>
             <li><strong>Morning shift</strong>: available time 09:00-12:00, capacity 8.</li>
             <li><strong>Afternoon shift</strong>: available time 13:00-16:00, capacity 6.</li>
@@ -59,17 +59,17 @@
       </section>
       <section class="section">
         <h2>Test both shifts on a copy</h2>
-        <p>The sample roster uses Morning shift, available time 09:00-12:00, capacity 8, and Afternoon shift, available time 13:00-16:00, capacity 6. For a one-submit check, set Max per option to 1 on each shift.</p>
+        <p>Use a fresh copy with both options available. Start with a limit of one so that you can test the form with two responses.</p>
         <ol>
           <li>Make a copy of the form. Do not run this on the live volunteer form.</li>
           <li>Add a multiple-choice question with two choices: Morning shift 09:00-12:00 and Afternoon shift 13:00-16:00.</li>
-          <li>In FormGuard, open Choice quota, turn on option removal, and set Max per option to the capacity for each shift. For this check, set Morning shift capacity to 1 and Afternoon shift capacity to 1.</li>
+          <li>Open <strong>Choice quota</strong>, enable option removal and set <strong>Max per option</strong> to 1. Leave the individual fields blank. Save the rule.</li>
           <li>Open the responder link and submit one shift: Morning shift.</li>
           <li>Reopen the responder link and confirm the full shift is gone while the other remains selectable. Morning shift should be missing. Afternoon shift should still be a choice.</li>
-          <li>Submit Afternoon shift once, then reopen the responder link and check the behavior after capacity is reached. That shift should be removed too.</li>
+          <li>Submit Afternoon shift once. If you selected “Close the whole form when the last option fills”, check that the form is closed. Otherwise, look for “(All options filled)” and close the form manually.</li>
           <li>If you can, submit the same shift from two browsers at the same time. The saved count can exceed the cap. Confirm the final roster by hand. This check does not promise zero overage, an automatic waitlist, or a plugin change.</li>
         </ol>
-        <p>To rehearse the sample capacities, repeat these steps with Max per option set to 8 for Morning shift and 6 for Afternoon shift. Submit until a shift reaches that capacity, reopen the responder link, and confirm only the full shift has disappeared.</p>
+        <h2>Set different limits for the two shifts</h2><p>Return to a clean copy with both choices present. Set <strong>Max per option</strong> to 8. Open <strong>Individual limits and usage</strong> and enter 6 next to Afternoon shift. Leave Morning shift blank to inherit 8. Save, then reopen the settings to check both limits before sharing.</p>
       </section>
       <p class="section" style="margin:18px auto;max-width:72ch;line-height:1.8">Related guides · <a href="/formguard/can-google-forms-stop-volunteer-signups-when-a-role-is-full.html">Stop signups when a volunteer role is full</a> · <a href="/formranger/google-forms-time-slot-sign-up-limits.html">Maintain signup times in Sheets</a> · <a href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423">FormGuard Marketplace listing</a></p>
     </main>

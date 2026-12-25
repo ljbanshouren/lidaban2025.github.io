@@ -5,17 +5,11 @@ const root = process.cwd();
 const out = path.join(root, '_site');
 const site = 'https://formsuite.dev';
 
-// Source files remain navigable off-line. Workers serves these pages without .html,
-// except pages whose canonical URL keeps the .html suffix and redirects the alias.
-const htmlCanonicalPaths = new Set([
-  '/formflow/power-automate-approval-workflow-alternative-google-forms.html'
-]);
-
+// Workers publishes one canonical extensionless URL for each article.
 function publishedUrl(value, base) {
   if (!value.includes('.html')) return value;
   const url = new URL(value, base);
   if (url.origin !== site || !url.pathname.endsWith('.html')) return value;
-  if (htmlCanonicalPaths.has(url.pathname)) return value;
   if (!fs.existsSync(path.join(root, url.pathname))) return value;
   return value.replace(/(^|\/)index\.html(?=[?#]|$)/, (_, slash) => slash || './')
     .replace(/\.html(?=[?#]|$)/, '');
