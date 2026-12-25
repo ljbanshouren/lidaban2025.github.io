@@ -22,9 +22,11 @@ function publishDocument(source, destination) {
     .replace(/https:\/\/formsuite\.dev\/[\w./-]+\.html\b/g, value => publishedUrl(value, base))
     .replace(/(\bhref\s*=\s*["'])([^"']+)(["'])/gi, (_, start, url, end) =>
       start + publishedUrl(url, base) + end);
-  fs.writeFileSync(destination, published);
+  const publicPage = destination.endsWith('.html') && !destination.includes('visit-count') && !destination.endsWith('404.html');
+  fs.writeFileSync(destination, publicPage ? published.replace('</head>', '<link rel="stylesheet" href="/visit-count/settings.css"><script defer src="/visit-count/settings.js"></script></head>') : published);
 }
 const includeDirs = [
+  'visit-count',
   'assets',
   'docforge',
   'formflow',
