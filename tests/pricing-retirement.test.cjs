@@ -60,7 +60,7 @@ for (const file of ["index.html", "pricing.html", "formflow/index.html", "formra
         assert.match(free.description, /50 approval flow runs per month.*5 approval levels.*unlimited approvers and requesters/);
         assert.match(pro.description, /\$79\/year per admin.*Unlimited flow runs.*5 levels.*unlimited approvers.*No per-approver fees/);
         assert.match(pro.description, /Marketplace listing currently describes FormFlow as free of charge/);
-        assert.equal(pro.url, "https://www.creem.io/payment/prod_1L2qMZQ4IJ8OZVbeBOTuDT");
+        assert.equal(pro.url, "https://formsuite.dev/formflow/#pro-check");
       } else if (app.name === "FormGuard") {
         assert.equal(pro.price, "29");
         assert.match(free.description, /3 configured forms/);
@@ -219,4 +219,15 @@ test("internal links exclude retired FormCopy URLs", () => {
     }
   }
   checkDirectory(root);
+});
+
+test("FormFlow directs buyers to the installed version check before checkout", () => {
+ for (const file of ["index.html","pricing.html","formflow/index.html","llms.txt"]) {
+  assert.doesNotMatch(read(file), /prod_1L2qMZQ4IJ8OZVbeBOTuDT/);
+  assert.ok(read(file).includes("https://formsuite.dev/formflow/#pro-check"));
+ }
+ const page=read("formflow/index.html");
+ assert.match(page,/id="pro-check"/);
+ assert.match(page,/Do not pay again/);
+ assert.match(page,/Activate Pro/);
 });

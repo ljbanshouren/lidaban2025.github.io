@@ -25,7 +25,7 @@ test("homepage promotes FormFlow, Choice Sync, and FormGuard with Marketplace fi
   assert.match(homepage, /does not reserve seats/);
   assert.match(homepage, /not a reservation/);
   assert.match(homepage, /formguard_response_limits_for_google_for\/410120194423/);
-  assert.match(homepage, /prod_1L2qMZQ4IJ8OZVbeBOTuDT/);
+  assert.ok(homepage.includes('https://formsuite.dev/formflow/#pro-check'));
   assert.match(homepage, /prod_7ikdjfgEZDpTnU8zdTAw7j/);
   assert.match(homepage, /prod_2gxDNhpOoiAHeOk1OT5QaR/);
   assert.match(homepage, new RegExp(formflowInstall.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
