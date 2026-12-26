@@ -53,7 +53,7 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="subtitle">FormFlow | Last updated: October 18, 2026</p>
+        <p class="subtitle">FormFlow | Last updated: December 26, 2026</p>
 
         <h2>1. What FormFlow does</h2>
         <p>FormFlow is a Google Forms add-on that turns form submissions into approval workflows. It sends approval emails, stores workflow state in a linked Google Sheets response file, and provides a review surface for approvers.</p>
@@ -66,6 +66,7 @@
             <li><strong>Email addresses</strong> used to send approval requests, reminders, and result notifications.</li>
         </ul>
 
+        <p>In versions with online Pro activation, FormFlow sends the license key, Google account email and product code FF to the FormSuite license service over HTTPS. The request excludes response content, spreadsheet rows and approval links. Apps Script user properties hold the activated key and cached license status. Deactivating clears local license data and does not cancel a subscription.</p>
         <h2>3. Data storage</h2>
         <p>Response rows and approval history are written to the linked Google Sheet selected by the owner. The publisher-operated Google Apps Script project also stores approval routing configuration (including approver addresses), Sheet locators, access-link metadata, compact status snapshots, and queued decisions (including bounded comments) in Script Properties. These are Google-hosted but are not all stored inside your own form. FormFlow does not send workflow content to an external analytics service.</p>
 
@@ -73,19 +74,19 @@
         <p>FormFlow sends emails only for approval routing and workflow notifications. Approval actions are handled through unique links that point to the workflow web app and are validated before an action is recorded.</p>
 
         <h2>5. OAuth scope status</h2>
-        <p>Google approved the current FormFlow OAuth App Verification request on May 26, 2026 for the Apps Script execution, email sending, and container UI scopes used by this approval workflow build. If FormFlow requests new sensitive or restricted scopes, or if the OAuth consent screen configuration changes, a new verification request may be required.</p>
+        <p>The permissions shown depend on the installed version. Online license validation uses the external service permission. <a href="./permissions.html">Review each permission and its purpose</a>.</p>
 
         <h2>6. Marketplace install status</h2>
         <p>The public Google Workspace Marketplace install path and first-run Preflight smoke were verified on May 27, 2026. A normal first run requires selecting the linked response spreadsheet with Google Picker before enabling the workflow.</p>
 
         <h2>7. Data sharing</h2>
-        <p>We do not sell, rent, or disclose workflow data or personal data to third parties. Workflow records use the linked Sheet and publisher-operated Google Apps Script properties as described above. Approval emails are sent to the recipients configured by the owner.</p>
+        <p>The publisher uses Cloudflare to operate the license validation service. We do not sell or rent workflow or license data. Workflow records use the linked Sheet and publisher-operated Google Apps Script properties as described above. Approval emails are sent to the recipients configured by the owner.</p>
 
         <h2>8. Data retention</h2>
         <p>Workflow settings remain available while the add-on is active on your form. Approval history stays in the linked spreadsheet under your control until you remove it. Compact runtime records can remain in the publisher-operated Apps Script project; uninstalling alone does not guarantee their deletion. Contact support for removal assistance, and identify the form privately rather than including response contents.</p>
 
         <h2>9. Security</h2>
-        <p>FormFlow relies on Google's infrastructure for storage and authentication. The add-on does not ask you to create a separate password or move your data to a non-Google storage system.</p>
+        <p>Google handles account authentication. Online Pro validation uses a separate HTTPS service. Keep your license key and approval links private.</p>
 
         <h2>10. Changes to this policy</h2>
         <p>We may update this page from time to time. Material updates will be reflected with a new last-updated date on this policy.</p>

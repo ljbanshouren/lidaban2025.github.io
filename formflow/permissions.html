@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormFlow permissions for Google Forms approvals and Pro activation</title>
+<meta name="description" content="See why FormFlow asks for access to the current form, a selected response spreadsheet, email, triggers and the Pro license service.">
+<link rel="canonical" href="https://formsuite.dev/formflow/permissions.html">
+<link rel="stylesheet" href="../product-inner.css"><link rel="icon" href="/favicon.svg">
+</head><body><main class="shell">
+<nav class="nav"><a href="/">FormSuite</a><a href="./index.html">FormFlow</a><a href="./support.html">Support</a></nav>
+<section class="hero"><div class="eyebrow">Google Forms add-on</div>
+<h1>Why does FormFlow ask for these permissions?</h1>
+<p>Use a copy of your form and a test response first. Check the Google account shown during authorization and select the response spreadsheet linked to that copy.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="./test-google-forms-approval-workflow-before-launch.html">Test an approval</a><a class="btn btn-secondary" href="#license">Check Pro data use</a></div></section>
+<section class="grid">
+<article class="card"><h2>Current form and selected file</h2><p>FormFlow reads the active form and its responses. Select the linked spreadsheet with Google Picker so the add-on can record decisions and approval history next to the right response.</p></article>
+<article class="card"><h2>Account and sidebar</h2><p>Google account identity helps match the user to the setup and license. The sidebar lets you choose a reviewer, check setup and manage your plan without leaving the form.</p></article>
+<article class="card"><h2>Approval email</h2><p>Sending mail lets FormFlow deliver approval requests, reminders and decision notifications to configured recipients. This permission does not grant inbox reading.</p></article>
+<article class="card"><h2>Automatic runs</h2><p>Apps Script triggers start workflows on form submission. Check the configured reviewer and linked file before you enable the workflow.</p></article>
+</section>
+<section class="card" id="license" style="margin-top:20px;overflow-wrap:anywhere"><h2>Connecting to an external service</h2>
+<p>Versions with online Pro validation use the Google permission <code>script.external_request</code>. The license check sends your license key, account email and product code FF over HTTPS to the FormSuite license service hosted on Cloudflare. It checks whether the subscription is active, expired or revoked and belongs to this account.</p>
+<p>Form responses, reviewer comments, approval links and spreadsheet rows are excluded from this request. The check can run again when you reopen the sidebar or a workflow checks your plan.</p>
+<p>If you have already paid, never post a license key or form responses in a support request. <a href="./index.html#pro-check">Check activation</a> or <a href="./support.html">contact support</a>.</p>
+<p><a href="./privacy-policy.html">Read the FormFlow privacy policy</a></p></section></main></body></html>
