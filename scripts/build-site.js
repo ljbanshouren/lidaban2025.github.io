@@ -39,6 +39,7 @@ const includeDirs = [
   'sheetformula'
 ];
 const includeFiles = [
+  '_redirects',
   '.well-known/edtechdir-verification.txt',
   '404.html',
   'apple-touch-icon.png',
