@@ -23,7 +23,7 @@ async function start(){
    $('login').textContent='';google.accounts.id.renderButton($('login'),{size:'large',theme:'outline',text:'signin_with'});
   };document.head.append(script);return
  }
- $('login').hidden=true;$('member').hidden=false;$('title').textContent='Your account';$('intro').textContent='Signed in with Google';
+ $('login').hidden=true;$('member').hidden=false;$('title').textContent=state.displayName||'Your account';$('intro').textContent='Signed in with Google';
  $('out').onclick=()=>api('logout',{}).then(()=>location.reload()).catch(fail);
  if(!state.orders.length)$('orders').textContent='No new orders yet.';
  for(const o of state.orders){
