@@ -26,8 +26,8 @@ test("homepage promotes FormFlow, Choice Sync, and FormGuard with Marketplace fi
   assert.match(homepage, /not a reservation/);
   assert.match(homepage, /formguard_response_limits_for_google_for\/410120194423/);
   assert.ok(homepage.includes('https://formsuite.dev/formflow/#pro-check'));
-  assert.match(homepage, /prod_7ikdjfgEZDpTnU8zdTAw7j/);
-  assert.match(homepage, /prod_2gxDNhpOoiAHeOk1OT5QaR/);
+  assert.match(homepage, /plan=choice/);
+  assert.match(homepage, /plan=guard/);
   assert.match(homepage, new RegExp(formflowInstall.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(homepage, new RegExp(choiceInstall.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(homepage, /formranger\/test-google-forms-dynamic-choices-before-launch\.html\?utm_source=formsuite&amp;utm_medium=homepage&amp;utm_campaign=choice_sync_copied_form_first_success/);

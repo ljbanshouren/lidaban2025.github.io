@@ -5,6 +5,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    if (url.pathname.startsWith('/api/member/')) return env.MEMBER_STORE.fetch(request);
     if (url.pathname === '/api/formula') {
       return formulaApi.fetch(request, env, ctx);
     }

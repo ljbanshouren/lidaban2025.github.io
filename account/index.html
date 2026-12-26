@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin"><title>Orders · FormSuite</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f8fa;color:#132f39;font:16px/1.55 system-ui;margin:0}main{max-width:610px;padding:24px 16px;margin:3vh auto}nav,article{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#08635c;text-underline-offset:4px}nav a:first-child{font-size:20px;font-weight:750;text-decoration:none;color:inherit}section{margin:26px 0;background:white;border:1px solid #dbe4e9;padding:clamp(18px,5vw,36px);border-radius:20px;box-shadow:0 10px 38px #14344608}h1{font-size:29px;margin:0;letter-spacing:-.8px}h2{font-size:19px;margin:24px 0 4px}p,small{color:#49616c}article{padding:16px 0;border-top:1px solid #dfebef}button{border:1px solid #bdd2d6;background:white;color:#12584d;border-radius:9px;padding:10px 14px;font:600 15px system-ui;cursor:pointer}button.buy{background:#08635c;color:white;border:none}button:disabled{opacity:.5}#error{color:#a03020}#login{min-height:44px}</style>
+</head><body><main><nav><a href="/">FormSuite</a><a href="/pricing">View pricing</a></nav>
+<section><h1 id="title">Sign in with Google</h1><p id="intro">Sign in before checkout to keep new orders in your account. Free tools remain available without a purchase.</p>
+<div id="login">Connecting to Google…</div><div hidden id="member"><button id="out">Sign out</button><h2>Order history</h2><div id="orders"></div><h2>Choose a plan</h2><p>Use the same email at Creem to receive your add-on license. Check your orders before buying again.</p><div id="plans"></div></div>
+<p id="error" role="alert"></p><a hidden id="retry" href="">Try again</a></section>
+<small>We link a site-specific Google account identifier to the plan, date, checkout reference and payment status. Earlier purchases still use the original receipt. Payment status covers the checkout only. Manage renewals through Creem.</small>
+</main><script>
+const $=id=>document.getElementById(id),plans={"guard": "FormGuard Pro \u00b7 $29 once for 12 months", "choice": "Choice Sync Pro \u00b7 $29/year, auto-renews"},params=new URLSearchParams(location.search);
+const plan=params.get('plan'),returned=params.get('return');
+if(returned)history.replaceState(null,'','/account/');
+if(Object.hasOwn(plans,plan))$('intro').prepend(plans[plan]+' · ');
+function fail(e){$('error').textContent=e.message==='wait'?'Please wait a minute before trying again.':e.message==='sign_in_required'?'Your session expired. Sign in again.':'Unable to connect. Please reload and allow Google sign-in and pop-ups.';$('retry').hidden=false}
+async function api(path,data){
+ const r=await fetch('/api/member/'+path,{cache:'no-store',...(data?{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json'}}:{})});
+ const v=await r.json();if(!r.ok)throw Error(v.error);return v
+}
+function row(parent,text,label,fn){
+ const el=document.createElement('article'),span=document.createElement('span'),b=document.createElement('button');
+ span.textContent=text;b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn(span)}catch(e){fail(e)}finally{b.disabled=false}};
+ el.append(span,b);$(parent).append(el);return b
+}
+async function start(){
+ const state=await api('orders');
+ if(!state.signedIn){
+  const {nonce,clientId}=await api('nonce');
+  const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';
+  script.onerror=()=>fail(Error());script.onload=()=>{
+   google.accounts.id.initialize({client_id:clientId,nonce,callback:async({credential})=>{try{await api('google',{credential});location.reload()}catch(e){fail(e)}}});
+   $('login').textContent='';google.accounts.id.renderButton($('login'),{size:'large',theme:'outline',text:'signin_with'});
+  };document.head.append(script);return
+ }
+ $('login').hidden=true;$('member').hidden=false;$('title').textContent='Your account';$('intro').textContent='Signed in with Google';
+ $('out').onclick=()=>api('logout',{}).then(()=>location.reload()).catch(fail);
+ if(!state.orders.length)$('orders').textContent='No new orders yet.';
+ for(const o of state.orders){
+  const prefix=plans[o.plan]+' · '+new Date(o.createdAt).toLocaleDateString()+' · ';
+  const button=row('orders',prefix+o.status,'Refresh status',async span=>{span.textContent=prefix+(await api('status',{requestId:o.requestId})).status});
+  if(o.requestId===returned)button.click()
+ }
+ for(const key of Object.keys(plans).filter(k=>!Object.hasOwn(plans,plan)||plan===k))
+ row('plans',plans[key],'Continue to Creem',async()=>location.assign((await api('checkout',{plan:key})).url)).className='buy'
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});start().catch(fail);
+</script></body></html>

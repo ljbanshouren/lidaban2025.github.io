@@ -26,6 +26,7 @@ function publishDocument(source, destination) {
   fs.writeFileSync(destination, publicPage ? published.replace('</head>', '<link rel="stylesheet" href="/visit-count/settings.css"><script defer src="/visit-count/settings.js"></script></head>') : published);
 }
 const includeDirs = [
+  'account',
   'visit-count',
   'assets',
   'docforge',

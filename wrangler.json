@@ -5,6 +5,7 @@
   "compatibility_date": "2026-06-25",
   "workers_dev": true,
   "preview_urls": true,
+  "services": [{"binding":"MEMBER_STORE","service":"eventbadgekit","entrypoint":"FormsStore"}],
   "assets": {
     "directory": "_site",
     "binding": "ASSETS",

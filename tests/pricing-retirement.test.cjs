@@ -25,7 +25,7 @@ for (const file of ["index.html", "pricing.html", "llms.txt", "formranger/index.
       .replace(/<!-- TODO: replace VIDEO_ID when (?:FormFlow approve-by-email|Choice Sync shorter promo) demo is published -->/g, "");
     assert.ok(text.includes(choicePricing));
     assert.match(text, /renews automatically/i);
-    assert.match(text, /prod_7ikdjfgEZDpTnU8zdTAw7j/);
+    assert.match(text, /plan=choice/);
     assert.match(text, /support@formsuite\.dev/);
     assert.doesNotMatch(text, /checkout is paused|Get early access/i);
     assert.doesNotMatch(text, /free during (the )?(public )?launch|Free launch|early-bird pricing|proposed Pro|TODO[^\n]*(Choice Sync|100 manual)/i);
@@ -65,13 +65,13 @@ for (const file of ["index.html", "pricing.html", "formflow/index.html", "formra
         assert.equal(pro.price, "29");
         assert.match(free.description, /3 configured forms/);
         assert.match(pro.description, /\$29 once for 12 months, no automatic renewal/);
-        assert.equal(pro.url, "https://www.creem.io/payment/prod_2gxDNhpOoiAHeOk1OT5QaR");
+        assert.equal(pro.url, "https://formsuite.dev/account/?plan=guard");
       } else {
         assert.equal(pro.price, "29");
         assert.match(free.description, /100 syncs per calendar month.*3 linked questions/);
         assert.match(pro.description, /\$29\/year.*Unlimited syncs and linked questions/);
         assert.doesNotMatch(pro.description, /checkout is paused/i);
-        assert.equal(pro.url, "https://www.creem.io/payment/prod_7ikdjfgEZDpTnU8zdTAw7j");
+        assert.equal(pro.url, "https://formsuite.dev/account/?plan=choice");
       }
     }
   });
