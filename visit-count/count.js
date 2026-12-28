@@ -12,6 +12,8 @@
     window.dataLayer=[];
     function gtag(){window.dataLayer.push(arguments);}
     gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    // This frame only receives a validated page after opt-in. Keep ad consent denied.
+    gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('js',new Date());
     const page = {page_location:e.origin+path, page_referrer:'',page_title:path};
     gtag('config',property,{...page,send_page_view:false,client_id:id,allow_google_signals:false,allow_ad_personalization_signals:false});
