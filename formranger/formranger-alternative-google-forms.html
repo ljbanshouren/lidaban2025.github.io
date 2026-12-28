@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#5e6ad2">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Form Ranger Alternative: Migrate Google Forms Choices Safely</title>
-  <meta name="description" content="A practical Form Ranger migration checklist: test one copied form, run Preflight, inspect the choice diff, then confirm the public respondent preview before changing live forms.">
+  <title>Form Ranger Alternative | Sync Google Sheets to Forms</title>
+  <meta name="description" content="Turn a Google Sheets column into dropdown choices in Google Forms. Compare Form Ranger and Choice Sync, preview additions and removals, and test on a copy.">
   <link rel="canonical" href="https://formsuite.dev/formranger/formranger-alternative-google-forms.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="FormSuite">
-  <meta property="og:title" content="Form Ranger Alternative: Migrate Google Forms Choices Safely">
-  <meta property="og:description" content="An independent migration checklist with a copied-form test, Preflight checks, and a visible update report.">
+  <meta property="og:title" content="Form Ranger Alternative | Sync Google Sheets to Forms">
+  <meta property="og:description" content="Turn a Google Sheets column into dropdown choices in Google Forms. Compare Form Ranger and Choice Sync, preview additions and removals, and test on a copy.">
   <meta property="og:url" content="https://formsuite.dev/formranger/formranger-alternative-google-forms.html">
   <meta property="og:image" content="https://formsuite.dev/social-card.svg">
   <meta name="twitter:card" content="summary_large_image">
@@ -80,6 +80,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../product-inner.css">
+<style>
+main section.hero.flow-demo{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(20px,4vw,52px);text-align:left}
+.flow-demo>*{min-width:0}.flow-demo .flow-copy h1{font-size:clamp(30px,3.5vw,46px)!important;letter-spacing:-.04em;line-height:1.1!important;margin:14px 0!important}
+.flow-demo .flow-copy p{font-size:16px!important;line-height:1.55!important;margin:12px 0!important}
+.flow-demo .hero-actions,.flow-demo .actions{display:flex!important;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin:18px 0}
+.flow-demo .flow-copy .btn{min-height:44px!important;padding:9px 14px!important;white-space:normal;text-align:center}
+.flow-demo .flow-copy .btn:nth-child(2){background:white!important;color:#124cb6!important;border:1px solid #b8cbe5!important;box-shadow:none!important}
+.flow-demo .work-example{background:#f5f8fc;border:1px solid #d5e1ef;padding:clamp(14px,2vw,24px);border-radius:18px;overflow-wrap:anywhere;color:#142f50;font-size:15px}
+.work-example .sample-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#405b77;font-size:13px}
+.work-example .sample-title span{color:#17614b;background:#dcf5eb;border-radius:16px;padding:5px 10px}
+.work-example .source-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border:1px solid #d3dfeb;border-radius:9px;overflow:hidden;margin:14px 0}
+.source-row div{padding:10px;border-right:1px solid #d3dfeb}.source-row div:last-child{border:0}.source-row b{display:block;color:#24664e;font-size:12px;margin-bottom:6px}
+.work-example .sample-output{border:1px solid #cedcec;background:white;border-radius:10px;padding:14px;line-height:1.6}
+.work-example summary{cursor:pointer;color:#174fa2;font-weight:650;padding:12px 0;min-height:44px}.work-example details{margin:0;padding:0;background:none;border:none}
+.flow-demo .flow-boundary{grid-column:1/-1;font-size:14px;color:#435971;line-height:1.55}.work-example small{display:block;margin-top:12px;color:#466078}
+@media(max-width:790px){main section.hero.flow-demo{grid-template-columns:1fr;gap:15px;padding:18px 0!important}.flow-demo .flow-copy .btn{width:100%}.work-example .source-row{font-size:13px}.source-row div{padding:8px 6px}}
+</style>
 </head>
 <body>
   <div class="shell">
@@ -90,17 +107,11 @@
     </nav>
 
     <main>
-      <section class="hero">
-        <div class="eyebrow">Independent migration guide</div>
-        <h1>A safer Form Ranger alternative for Google Forms</h1>
-        <p>If an existing Form Ranger workflow no longer gives you a result you can trust, move one copied form to FormSuite Choice Sync first. Check the source and mapping with Preflight, update one question, then verify the public respondent preview.</p>
-        <p><strong>Independent product:</strong> FormSuite Choice Sync was previously listed as FormRanger Pro. It is not affiliated with New Visions Cloudlab's Form Ranger.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="./test-google-forms-dynamic-choices-before-launch.html">Run the copied-form test</a>
-          <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&utm_medium=site_cta&utm_campaign=choice_sync_install&utm_content=formranger-alternative-google-forms">Install FormSuite Choice Sync</a>
-          <a class="btn btn-secondary" href="./support.html">Migration support</a>
-        </div>
-      </section>
+      <section class="hero flow-demo"><div class="flow-copy"><span class="eyebrow">FormSuite Choice Sync</span><h1>A Form Ranger alternative for Google Forms</h1><p>Use a Google Sheets column to update dropdown, multiple choice or checkbox options. Preview exactly what will change before updating a copied form.</p>
+ <div class="hero-actions"><a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&utm_medium=site_cta&utm_campaign=choice_sync_install&utm_content=formranger-alternative-google-forms">Install FormSuite Choice Sync</a><a class="btn btn-secondary" href="./test-google-forms-dynamic-choices-before-launch.html">Run the copied-form test</a></div><a href="../formguard/google-forms-limit-signups-per-time-slot.html">Need a seat limit per time slot?</a></div>
+ <div class="work-example"><div class="sample-title"><strong>Google Sheets · Example</strong><span>Sample data</span></div><div class="source-row"><div><b>A2</b>Morning</div><div><b>A3</b>Afternoon</div><div><b>A4</b>Evening</div></div>
+ <div class="sample-output"><strong>Which session works for you?</strong><br>Morning &nbsp; · &nbsp; Afternoon &nbsp; · &nbsp; Evening</div><details><summary>What if the evening session changes?</summary>Replace Evening with Friday in the source column. In Preflight, look for one added choice (Friday), one removed choice (Evening) and two unchanged choices. Check the respondent preview after syncing.</details><small>Illustration only. No data is sent or changed.</small></div>
+ <div class="flow-boundary"><strong>Independent product:</strong> FormSuite Choice Sync was previously listed as FormRanger Pro. It is not affiliated with New Visions Cloudlab's Form Ranger. <a class="btn btn-secondary" href="./support.html">Migration support</a></div></section>
 
       <section class="section">
         <h2>Safe migration path</h2>
