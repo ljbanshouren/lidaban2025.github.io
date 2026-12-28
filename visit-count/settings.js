@@ -7,10 +7,10 @@
     zh:['访问统计','允许向 Google Analytics 发送本网站公开页面的访问记录？只发送公开路径，不含输入内容、链接参数或文件。可随时关闭。','允许','拒绝','已启用','已关闭'],
     es:['Privacidad','¿Permites que Google Analytics cuente las visitas a páginas públicas? No enviamos archivos, formularios ni parámetros. Puedes retirar el permiso aquí.','Permitir','Rechazar','Activo','Inactivo'],
     pt:['Privacidade','Permitir que o Google Analytics conte visitas a páginas públicas? Sem arquivos, formulários ou parâmetros. Você pode revogar aqui.','Permitir','Recusar','Ativo','Desativado']
-  })[language] || ['Analytics preferences','Allow Google Analytics to count public page visits? We share the public path without files, form entries or URL parameters. You can turn this off here at any time.','Allow','Decline','Enabled','Off'];
+  })[language] || ['Analytics preferences','Allow Google Analytics on public pages? No files, form entries or URL parameters. Change this in the footer.','Allow','Decline','Enabled','Off'];
   const key = 'public-page-count-v1';
-  let permission = false, frame;
-  try { permission = localStorage.getItem(key) === 'yes'; } catch {}
+  let permission = false, frame, decided = false;
+  try { const choice = localStorage.getItem(key); decided = choice === 'yes' || choice === 'no'; permission = choice === 'yes'; } catch {}
   const box = document.createElement('details');
   box.dataset.visitSettings = '';
   const add = (kind, text) => { const node = document.createElement(kind); node.textContent=text; box.append(node); return node; };
@@ -22,9 +22,26 @@
   allow.type = decline.type = 'button';
   const result = add('p','');
   result.setAttribute('role','status');
-  document.body.append(box);
+  const header = document.querySelector('header') || document.querySelector('main');
+  function position(firstVisit) {
+    box.open = firstVisit;
+    if (firstVisit) {
+      box.dataset.firstVisit = 'true';
+      if (header?.tagName === 'HEADER') header.after(box);
+      else if (header) header.before(box);
+      else document.body.append(box);
+    } else {
+      delete box.dataset.firstVisit;
+      document.body.append(box);
+    }
+  }
+  position(!decided);
   function update(value, save) {
     permission = value;
+    if (save) position(false);
+    if (save || decided) {
+      label.textContent = title + ' · ' + (value ? enabled : disabled);
+    }
     if (save) try { localStorage.setItem(key, value?'yes':'no'); } catch {}
     result.textContent = value ? enabled : disabled;
     allow.disabled = value;
@@ -50,6 +67,10 @@
   }
   allow.onclick=()=>update(true,true);
   decline.onclick=()=>update(false,true);
-  window.addEventListener('storage', e => { if (!e.key || e.key===key) update(e.newValue==='yes',false); });
+  window.addEventListener('storage', e => { if (!e.key || e.key===key) {
+      decided = e.newValue === 'yes' || e.newValue === 'no';
+      position(!decided);
+      update(e.newValue==='yes',false);
+    } });
   update(permission,false);
 })();
