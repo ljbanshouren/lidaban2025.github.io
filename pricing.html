@@ -37,6 +37,31 @@
     .faq dt{font-weight:600;margin-top:1rem}
     .faq dd{margin:.25rem 0 0;color:#c5cedd}
     .footer>span:first-child{display:flex;flex-wrap:wrap;gap:.75rem}
+  
+body .shell main .hero{display:block;min-height:0;padding:24px 0 12px;margin:0}
+body .hero-copy h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:6px 0;max-width:none}
+body .hero-copy p{font-size:16px;margin:0}
+.catalog-label{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.plan-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}
+.plan-pick a{border:1px solid #7387a7;border-radius:10px;padding:10px 3px;text-align:center;text-decoration:none;font-weight:700;font-size:clamp(12px,2.2vw,16px);color:inherit}
+.plan-pick span{display:block;font-size:12px;font-weight:400}
+.plan-pick a:hover,.plan-pick a:focus-visible{outline:2px solid #7f9dea}
+.price-card{scroll-margin-top:18px;min-width:0}
+.price-card:target{outline:3px solid #8bbbe9;outline-offset:3px}
+.price-card .plan-summary{margin:0;color:#e0e8fa;font-size:15px;line-height:1.45}
+.price-card summary{cursor:pointer;font-weight:600;font-size:14px;color:#c0d6ff;padding:10px 0}
+body main .pricing-grid{margin:12px 0 24px;align-items:stretch}
+@media(max-width:780px){
+body .shell .topbar{padding:8px 0;gap:8px;min-height:0;flex-wrap:wrap}
+body .shell .topbar .nav{display:flex;flex-wrap:wrap;gap:8px 14px}
+body .shell .topbar .nav a:not([href*="account"]):not([href*="support"]){display:none}
+body .shell main .hero{padding:12px 0 0}
+body .shell main .hero .eyebrow{display:none}
+body main .pricing-grid{grid-template-columns:minmax(0,1fr)}
+body main .price-card{padding:16px;gap:8px}
+body main .price-card .plan-price{font-size:26px}
+body main .price-card .plan-cta{gap:6px}
+}
   </style>
 </head>
 <body>
@@ -58,48 +83,56 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <div class="eyebrow">FormSuite pricing</div>
-          <h1 id="hero-title">Free and Pro plans for FormFlow, Choice Sync, and FormGuard.</h1>
-          <p>Start with a copied form. All three add-ons have continuing Free plans, not time-limited trials. Choice Sync Pro is $29/year and renews automatically. FormFlow Pro is $79/year per admin. FormGuard Pro is $29 once for 12 months and does not auto-renew. Prices on this page are in USD.</p>
+          <h1 id="hero-title">Choose your add-on</h1>
+          <p>Start free. Upgrade the add-on you use when you need more capacity.</p>
         </div>
       </section>
 
       <section aria-labelledby="plans-title">
-        <h2 id="plans-title">FormFlow, Choice Sync, and FormGuard</h2>
+        <h2 id="plans-title" class="catalog-label">Free and Pro plans for FormFlow, Choice Sync, and FormGuard.</h2>
+        <nav class="plan-pick" aria-label="Choose your add-on">
+          <a href="#flow">FormFlow<span>Approvals</span></a>
+          <a href="#choice">Choice Sync<span>Sheet choices</span></a>
+          <a href="#guard">FormGuard<span>Signup limits</span></a>
+        </nav>
         <div class="pricing-grid">
-          <article class="price-card">
+          <article id="flow" class="price-card">
             <span class="badge">Marketplace listing is free</span>
             <div class="plan-name">FormFlow</div>
             <div class="plan-price">$79 <small>/ year per admin for Pro</small></div>
-            <p class="plan-desc">Free: 50 approval flow runs per month, up to 5 approval levels, unlimited approvers and requesters. Pro: $79/year per admin, unlimited flow runs, up to 5 levels, unlimited approvers. No per-approver fees. Pro renews annually until cancelled from the Creem receipt.</p>
-            <p class="plan-note">The Marketplace listing currently describes FormFlow as free of charge. Complete one copied-form approval first, and confirm the installed version supports activation before paying. FormFlow is one reviewer email path and the final status on the linked Sheet. It is not an enterprise procurement or compliance suite.</p>
+            <p class="plan-summary">Route requests to reviewers. Free includes 50 runs per month.</p>
             <div class="plan-cta">
               <a class="btn btn-primary" href="https://formsuite.dev/formflow/#pro-check">Check Pro compatibility</a>
               <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/formflow_approval_workflow_for_google_fo/1082615279531?utm_source=formsuite&amp;utm_medium=pricing&amp;utm_campaign=formflow_install&amp;utm_content=pricing">Install FormFlow</a>
               <a class="btn btn-secondary" href="formflow/test-google-forms-approval-workflow-before-launch.html">Run the copied-form approval test</a>
             </div>
+          <details><summary>Compare limits and activation</summary><p class="plan-desc">Free: 50 approval flow runs per month, up to 5 approval levels, unlimited approvers and requesters. Pro: $79/year per admin, unlimited flow runs, up to 5 levels, unlimited approvers. No per-approver fees. Pro renews annually until cancelled from the Creem receipt.</p>
+            <p class="plan-note">The Marketplace listing currently describes FormFlow as free of charge. Complete one copied-form approval first, and confirm the installed version supports activation before paying. FormFlow is one reviewer email path and the final status on the linked Sheet. It is not an enterprise procurement or compliance suite.</p></details>
           </article>
-          <article class="price-card featured">
+          <article id="choice" class="price-card featured">
             <span class="badge">Auto-renews</span>
             <div class="plan-name">Choice Sync</div>
             <div class="plan-price">$29 <small>/ year for Pro</small></div>
-            <p class="plan-desc">Free: 100 syncs per calendar month, up to 3 linked questions. Pro: $29/year, unlimited syncs and linked questions. Pro renews automatically each year until cancelled from the Creem receipt. Pro also enables automatic syncing for one purchasing Google account; Google service quotas still apply.</p>
-            <p class="plan-note">Buy Pro, then activate with the license key emailed after payment. Test on a copied form first. Choice Sync previews an exact diff, then updates at owner time. It does not reserve seats or filter choices while someone is filling out the form. Older installed builds may need an update before activation. If the sidebar has no activation control, contact support with the order reference and do not pay again. Do not send the full license key. <a href="formranger/test-google-forms-dynamic-choices-before-launch.html">Run the first-use checklist</a> or <a href="formranger/support.html#pro-activation">get activation help</a>.</p>
+            <p class="plan-summary">Keep choices in sync with Sheets. Free includes 100 syncs per month.</p>
             <div class="plan-cta">
               <a class="btn btn-primary" href="https://formsuite.dev/account/?plan=choice">Buy Choice Sync Pro</a>
               <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&amp;utm_medium=pricing&amp;utm_campaign=choice_sync_install&amp;utm_content=pricing">Install Choice Sync</a>
             </div>
+          <details><summary>Compare limits and activation</summary><p class="plan-desc">Free: 100 syncs per calendar month, up to 3 linked questions. Pro: $29/year, unlimited syncs and linked questions. Pro renews automatically each year until cancelled from the Creem receipt. Pro also enables automatic syncing for one purchasing Google account; Google service quotas still apply.</p>
+            <p class="plan-note">Buy Pro, then activate with the license key emailed after payment. Test on a copied form first. Choice Sync previews an exact diff, then updates at owner time. It does not reserve seats or filter choices while someone is filling out the form. Older installed builds may need an update before activation. If the sidebar has no activation control, contact support with the order reference and do not pay again. Do not send the full license key. <a href="formranger/test-google-forms-dynamic-choices-before-launch.html">Run the first-use checklist</a> or <a href="formranger/support.html#pro-activation">get activation help</a>.</p></details>
           </article>
-          <article class="price-card">
+          <article id="guard" class="price-card">
             <span class="badge">No auto-renew</span>
             <div class="plan-name">FormGuard</div>
             <div class="plan-price">$29 <small>once / 12 months</small></div>
-            <p class="plan-desc">Free: up to 3 configured forms, 1 quota question per form, manual close and reopen, a custom closed message, and an owner email alert when the form closes. Pro: $29 once for 12 months, with no automatic renewal. Pro adds more configured forms, multiple quota questions, and scheduled close and reopen. Google platform quotas still apply.</p>
-            <p class="plan-note">Pro is available. Activate with the license key emailed after payment. Test on a copied form first. Quotas apply after submit, and concurrent submissions can exceed a quota. FormGuard is not a reservation system, an inventory lock, or a guarantee of zero overbooking. School and district plans are on <a href="formguard/schools.html">FormGuard for Schools</a>. <a href="formguard/support.html#paid-access">Activation steps</a>. Questions: <a href="mailto:support@formsuite.dev">support@formsuite.dev</a>. Do not send the full license key.</p>
+            <p class="plan-summary">Hide full choices after submission. Free includes one quota question on up to three forms.</p>
             <div class="plan-cta">
               <a class="btn btn-primary" href="https://formsuite.dev/account/?plan=guard">Buy FormGuard Pro</a>
               <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_source=formsuite&amp;utm_medium=pricing&amp;utm_campaign=formguard_install&amp;utm_content=pricing">Install FormGuard</a>
               <a class="btn btn-secondary" href="formguard/test-google-forms-response-limit-before-launch.html">Test on a copied form first</a>
             </div>
+          <details><summary>Compare limits and activation</summary><p class="plan-desc">Free: up to 3 configured forms, 1 quota question per form, manual close and reopen, a custom closed message, and an owner email alert when the form closes. Pro: $29 once for 12 months, with no automatic renewal. Pro adds more configured forms, multiple quota questions, and scheduled close and reopen. Google platform quotas still apply.</p>
+            <p class="plan-note">Pro is available. Activate with the license key emailed after payment. Test on a copied form first. Quotas apply after submit, and concurrent submissions can exceed a quota. FormGuard is not a reservation system, an inventory lock, or a guarantee of zero overbooking. School and district plans are on <a href="formguard/schools.html">FormGuard for Schools</a>. <a href="formguard/support.html#paid-access">Activation steps</a>. Questions: <a href="mailto:support@formsuite.dev">support@formsuite.dev</a>. Do not send the full license key.</p></details>
           </article>
         </div>
         <h2>Other add-ons</h2>
