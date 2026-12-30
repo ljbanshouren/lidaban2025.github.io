@@ -23,7 +23,7 @@ function publishDocument(source, destination) {
     .replace(/(\bhref\s*=\s*["'])([^"']+)(["'])/gi, (_, start, url, end) =>
       start + publishedUrl(url, base) + end);
   const publicPage = destination.endsWith('.html') && !destination.includes('visit-count') && !destination.includes(path.sep+'account'+path.sep) && !destination.endsWith('404.html');
-  fs.writeFileSync(destination, publicPage ? published.replace('</head>', '<link rel="stylesheet" href="/visit-count/settings.css"><script defer src="/visit-count/settings.js"></script></head>') : published);
+  fs.writeFileSync(destination, publicPage ? published.replace('</head>', '<link rel="stylesheet" href="/visit-count/settings.css"><script defer src="/visit-count/settings.js?v=1230"></script></head>') : published);
 }
 const includeDirs = [
   'account',

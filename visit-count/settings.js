@@ -55,14 +55,18 @@
     try { id = sessionStorage.getItem(key) || id; sessionStorage.setItem(key,id); } catch {}
     if (!/^[0-9a-f-]{36}$/.test(id)) return;
     frame = document.createElement('iframe');
+    const counterOrigin = 'https://formsuite-site.lidaban2025.workers.dev';
+    // Never grant same-origin access to a frame on the product's own origin.
+    if (counterOrigin === location.origin) return;
     frame.hidden = true;
-    frame.setAttribute('sandbox','allow-scripts');
+    frame.setAttribute('credentialless','');
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     frame.referrerPolicy='no-referrer';
     frame.title=title;
     frame.addEventListener('load', () => {
-      if (permission && frame && frame.contentWindow) frame.contentWindow.postMessage({path,id},'*');
+      if (permission && frame && frame.contentWindow) frame.contentWindow.postMessage({path,id},counterOrigin);
     }, {once:true});
-    frame.src='/visit-count/';
+    frame.src=counterOrigin+'/visit-count/?v=1230';
     document.body.append(frame);
   }
   allow.onclick=()=>update(true,true);

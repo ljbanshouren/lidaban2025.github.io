@@ -1,5 +1,5 @@
 (() => {
-  if (window.top===window || location.origin!=='https://formsuite.dev' || navigator.doNotTrack==='1' || navigator.globalPrivacyControl) return;
+  if (window.top===window || location.origin!=='https://formsuite-site.lidaban2025.workers.dev' || navigator.doNotTrack==='1' || navigator.globalPrivacyControl) return;
   const property='G-RBX2RZRXKC';
   function receive(e) {
     if (e.source!==parent || e.origin!=='https://formsuite.dev' || !e.data) return;
@@ -16,7 +16,7 @@
     gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('js',new Date());
     const page = {page_location:e.origin+path, page_referrer:'',page_title:path};
-    gtag('config',property,{...page,send_page_view:false,client_id:id,allow_google_signals:false,allow_ad_personalization_signals:false});
+    gtag('config',property,{...page,send_page_view:false,client_id:id,cookie_expires:0,allow_google_signals:false,allow_ad_personalization_signals:false});
     gtag('event','page_view',{...page,send_to:property});
     document.head.append(endpoint);
   }
