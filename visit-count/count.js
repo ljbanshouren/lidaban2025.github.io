@@ -11,11 +11,13 @@
     endpoint.src='https://www.googletagmanager.com/gtag/js?id='+property;
     window.dataLayer=[];
     function gtag(){window.dataLayer.push(arguments);}
-    gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('set','send_page_view',false);
     // This frame only receives a validated page after opt-in. Keep ad consent denied.
-    gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    gtag('js',new Date());
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+
     const page = {page_location:e.origin+path, page_referrer:'',page_title:path};
+    gtag('set',{...page,send_page_view:false});
+    gtag('js',new Date());
     gtag('config',property,{...page,send_page_view:false,client_id:id,cookie_domain:'none',cookie_expires:0,allow_google_signals:false,allow_ad_personalization_signals:false});
     endpoint.onerror=()=>parent.postMessage('counter-blocked',e.origin);
     gtag('event','page_view',{...page,send_to:property,event_callback:()=>parent.postMessage('counter-dispatched',e.origin)});
