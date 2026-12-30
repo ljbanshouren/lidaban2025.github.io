@@ -17,8 +17,10 @@
     gtag('js',new Date());
     const page = {page_location:e.origin+path, page_referrer:'',page_title:path};
     gtag('config',property,{...page,send_page_view:false,client_id:id,cookie_expires:0,allow_google_signals:false,allow_ad_personalization_signals:false});
-    gtag('event','page_view',{...page,send_to:property});
+    endpoint.onerror=()=>parent.postMessage('counter-blocked',e.origin);
+    gtag('event','page_view',{...page,send_to:property,event_callback:()=>parent.postMessage('counter-dispatched',e.origin)});
     document.head.append(endpoint);
   }
   addEventListener('message',receive);
+  parent.postMessage?.('counter-ready','https://formsuite.dev');
 })();

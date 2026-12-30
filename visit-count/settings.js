@@ -46,7 +46,7 @@
     result.textContent = value ? enabled : disabled;
     allow.disabled = value;
     if (!value) {
-      frame?.remove(); frame = undefined;
+      if(frame?.cleanup) frame.cleanup(); frame?.remove(); frame = undefined;
       try { sessionStorage.removeItem(key); } catch {}
       return;
     }
@@ -66,7 +66,17 @@
     frame.addEventListener('load', () => {
       if (permission && frame && frame.contentWindow) frame.contentWindow.postMessage({path,id},counterOrigin);
     }, {once:true});
-    frame.src=counterOrigin+'/visit-count/?v=1230';
+    const owner = frame;
+    const feedback = event => {
+      if (!permission || owner !== frame || event.origin !== counterOrigin || event.source !== owner.contentWindow) return;
+      if (event.data === 'counter-ready') owner.contentWindow.postMessage({path,id}, counterOrigin);
+      if (event.data === 'counter-dispatched') { result.textContent = enabled + ' · Tag ready'; window.removeEventListener?.('message', feedback); }
+      if (event.data === 'counter-blocked') { result.textContent = enabled + ' · Tag unavailable'; window.removeEventListener?.('message', feedback); }
+    };
+    window.addEventListener('message',feedback);
+    owner.cleanup=()=>window.removeEventListener?.('message',feedback);
+    frame.addEventListener('error',()=>{ if (owner === frame) result.textContent=enabled+' · Connection unavailable'; });
+    frame.src=counterOrigin+'/visit-count/r2/';
     document.body.append(frame);
   }
   allow.onclick=()=>update(true,true);
