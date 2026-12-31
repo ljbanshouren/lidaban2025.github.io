@@ -1,0 +1,17 @@
+MEETING REQUEST | Google Forms starter checklist
+
+Copy these prompts into a blank form. Replace the sample options with your team’s choices.
+
+1. Requester email (short answer, email validation)
+2. What decision or discussion is needed? (short answer)
+3. Preferred date (date)
+4. Preferred start time (time)
+5. Time zone (dropdown, e.g. Eastern, Central, Pacific)
+6. Duration in minutes (multiple choice: 15 / 30 / 45 / 60)
+7. Alternative date and time, including time zone (optional)
+
+Reviewer checklist
+Check the time zone and availability. Approve or reject once. Verify the decision on the correct response row. Arrange the calendar invitation separately.
+
+Keep responses private. Use fictional requests for your tests.
+https://formsuite.dev/formflow/meeting-request-form-workflow

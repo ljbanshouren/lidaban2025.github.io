@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeting Request Form Workflow for Google Forms | FormSuite</title>
+<meta name="description" content="Build a meeting request form in Google Forms. Try a one-reviewer approval, copy the question list and check the decision in Google Sheets.">
+<link rel="canonical" href="https://formsuite.dev/formflow/meeting-request-form-workflow">
+<link rel="icon" href="/favicon.svg"><script defer src="/formsuite-tracking.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.58 system-ui,sans-serif;color:#182741;background:#f6f8fc}
+main,nav,footer{width:min(1080px,92%);margin:auto}nav,footer,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:22px 0;font-size:15px}nav strong{font-size:22px}a{color:#3648ad;text-underline-offset:4px}nav a{text-decoration:none}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:36px 0}h1,h2,h3{line-height:1.16;letter-spacing:-.03em;margin:0 0 16px}h1{font-size:clamp(34px,4.3vw,55px)}h2{font-size:26px}aside,section{padding:clamp(18px,3vw,32px);border:1px solid #dae1ec;border-radius:20px;background:white}section{margin-bottom:18px}aside{border-top:5px solid #555cc6}small{font-weight:650;color:#495882}dt{color:#53637c;font-size:14px}dd{margin:0 0 12px;font-weight:600}dl{border-bottom:1px solid #e5eaf1}
+.buttons{justify-content:start}button,.primary{display:inline-block;border:1px solid #bdcadd;border-radius:10px;padding:11px 15px;font:inherit;font-weight:650;font-size:15px;text-decoration:none;cursor:pointer;background:white;color:#2b4066}.primary{color:white;background:#3d50bc;border-color:#3d50bc}button:hover,.primary:hover{filter:brightness(.94)}output{display:block;background:#edf1ff;padding:14px;border-radius:10px;margin:18px 0 10px;overflow-wrap:anywhere}output[data-state=Approved]{background:#d9f8ef;color:#125240}output[data-state=Rejected]{background:#ffede4;color:#823c1b}
+li{padding:4px 0}ol{padding-left:22px}.quiet{font-size:14px;color:#485878}
+@media(max-width:720px){.intro{grid-template-columns:1fr;padding:12px 0;gap:20px}h1{font-size:37px}nav{padding:16px 0}}
+</style></head><body>
+<nav><a href="/"><strong>FormSuite</strong></a><a href="/formflow/">FormFlow</a><a href="/pricing">Pricing</a></nav>
+<main>
+<div class="intro"><div><small>GOOGLE FORMS · FREE TEMPLATE</small>
+<h1>Meeting request form workflow</h1>
+<p>Collect a proposed meeting time, ask one reviewer for a decision and track the outcome in a linked Google Sheet.</p>
+<div class="buttons"><a class="primary" href="/assets/meeting-request-template.txt" target="_blank" rel="noopener">Open question list (TXT)</a><a href="#setup">Set up the form</a></div>
+<p class="quiet">Try the decision preview before installing anything. Approval does not book a room or create a calendar invitation.</p></div>
+<aside aria-label="Meeting approval preview"><small>INTERACTIVE EXAMPLE · MR-014</small>
+<h2>Review a meeting request</h2>
+<dl><dt>Purpose</dt><dd>Quarterly budget review</dd><dt>Proposed time</dt><dd>Tuesday, 10:00–10:30 AM ET</dd><dt>Reviewer</dt><dd>Finance lead</dd></dl>
+<div class="buttons"><button class="primary" data-result="Approved">Approve</button><button data-result="Rejected">Reject</button><button data-result="Pending">Reset</button></div>
+<output id="decision" aria-live="polite">Sample sheet · MR-014 · Pending</output>
+<p class="quiet">Local simulation. No email is sent and no spreadsheet is changed.</p>
+</aside></div>
+<section><h2>Questions for your form</h2>
+<pre id="prompts" style="white-space:pre-wrap;font:inherit;overflow-wrap:anywhere">1. Requester email (short answer, email validation)
+2. What decision or discussion is needed? (short answer)
+3. Preferred date (date)
+4. Preferred start time (time)
+5. Time zone (dropdown, e.g. Eastern, Central, Pacific)
+6. Duration in minutes (multiple choice: 15 / 30 / 45 / 60)
+7. Alternative date and time, including time zone (optional)</pre>
+<button id="copy-prompts">Copy questions</button> <span id="copied" role="status"></span></section>
+<section id="setup"><h2>Set up one approval in Google Forms</h2>
+<ol><li>In a blank form, add the requester’s email, purpose, preferred date, start time, time zone, duration and an alternative time. Ask for the minimum information you need.</li>
+<li>Link the form to a response spreadsheet. Use a copy for your pilot and keep the response sheet private.</li>
+<li>Install FormFlow, set a single test reviewer and submit a fictional request. Open the approval email and choose a decision.</li>
+<li>Check the matching response row. Send a second test for the other decision. Confirm the rows are independent before sharing the live form.</li></ol>
+<div class="buttons"><a class="primary" href="https://workspace.google.com/marketplace/app/formflow_approval_workflow_for_google_fo/1082615279531?utm_source=formsuite&amp;utm_medium=site_cta&amp;utm_campaign=formflow_install&amp;utm_content=meeting_request">View FormFlow on Marketplace</a><a href="/formflow/test-google-forms-approval-workflow-before-launch">Run a pre-launch test</a></div></section>
+<section><h2>What belongs in an approval notification?</h2>
+<p>Give the reviewer a request ID, a clear purpose and the proposed time with its time zone. Keep private meeting notes out of the subject line.</p>
+<blockquote>Meeting MR-014 · Budget review<br>Can we use Tuesday at 10 AM ET for a 30-minute review? Please approve or reject the request before Monday at noon.</blockquote>
+<p>Use this as a writing example. For a rejected request, ask the organizer to suggest a new time. A multi-stage approval needs a different setup. <a href="/formflow/form-approvals-alternative">Compare approval workflows</a>.</p>
+<p><a href="/formflow/google-forms-approval-workflow">Google Forms approval workflow guide</a> · <a href="/formflow/why-google-forms-approval-email-is-not-sending">Missing approval emails</a></p></section>
+</main><footer><a href="/privacy">Privacy</a><a href="/formflow/">FormFlow setup and compatibility</a></footer>
+<script>
+document.getElementById('copy-prompts').onclick=async()=>{
+ const list=document.getElementById('prompts'),notice=document.getElementById('copied');
+ try{await navigator.clipboard.writeText(list.textContent);notice.textContent='Questions copied.'}
+ catch{const range=document.createRange();range.selectNodeContents(list);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);notice.textContent='Text selected. Use Copy on your device.'}
+};
+const decision=document.getElementById('decision');
+for(const button of document.querySelectorAll('[data-result]'))button.onclick=()=>{
+ decision.dataset.state=button.dataset.result;
+ decision.textContent='Sample sheet · MR-014 · '+button.dataset.result;
+};
+</script></body></html>
