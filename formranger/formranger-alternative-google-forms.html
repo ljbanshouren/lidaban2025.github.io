@@ -8,18 +8,18 @@
   <meta name="theme-color" content="#5e6ad2">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Form Ranger Alternative | Sync Google Sheets to Forms</title>
-  <meta name="description" content="Turn a Google Sheets column into dropdown choices in Google Forms. Compare Form Ranger and Choice Sync, preview additions and removals, and test on a copy.">
+  <title>Form Ranger Alternative | Preview Google Forms Dropdown Changes</title>
+  <meta name="description" content="Compare Form Ranger and Choice Sync. Try a spreadsheet range on a copied Google Form, preview dropdown changes and check the respondent view before switching.">
   <link rel="canonical" href="https://formsuite.dev/formranger/formranger-alternative-google-forms.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="FormSuite">
-  <meta property="og:title" content="Form Ranger Alternative | Sync Google Sheets to Forms">
-  <meta property="og:description" content="Turn a Google Sheets column into dropdown choices in Google Forms. Compare Form Ranger and Choice Sync, preview additions and removals, and test on a copy.">
+  <meta property="og:title" content="Form Ranger Alternative | Preview Google Forms Dropdown Changes">
+  <meta property="og:description" content="Compare Form Ranger and Choice Sync. Try a spreadsheet range on a copied Google Form, preview dropdown changes and check the respondent view before switching.">
   <meta property="og:url" content="https://formsuite.dev/formranger/formranger-alternative-google-forms.html">
   <meta property="og:image" content="https://formsuite.dev/social-card.svg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Form Ranger Alternative: Safe Google Forms Migration">
-  <meta name="twitter:description" content="Test one copied form first; only then verify the public respondent preview on your live workflow.">
+  <meta name="twitter:description" content="Compare Form Ranger and Choice Sync. Try a spreadsheet range on a copied Google Form, preview dropdown changes and check the respondent view before switching.">
   <meta name="twitter:image" content="https://formsuite.dev/social-card.svg">
   <script type="application/ld+json">
     {
@@ -97,6 +97,18 @@ main section.hero.flow-demo{display:grid;grid-template-columns:1.05fr 1fr;align-
 .flow-demo .flow-boundary{grid-column:1/-1;font-size:14px;color:#435971;line-height:1.55}.work-example small{display:block;margin-top:12px;color:#466078}
 @media(max-width:790px){main section.hero.flow-demo{grid-template-columns:1fr;gap:15px;padding:18px 0!important}.flow-demo .flow-copy .btn{width:100%}.work-example .source-row{font-size:13px}.source-row div{padding:8px 6px}}
 </style>
+<style>
+.launch-plan{border:1px solid #cbded6;border-radius:18px;background:#f4faf7;color:#163a33;padding:clamp(16px,3vw,30px);margin:26px auto;scroll-margin-top:90px;text-align:left;max-width:1050px}
+.launch-plan h2{margin:0 0 10px;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.launch-plan .plan-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));margin:18px 0}
+.launch-plan label{display:block;background:white;border:1px solid #d7e5df;padding:14px;border-radius:12px;line-height:1.5;cursor:pointer}
+.launch-plan input[type=number]{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:8px;border:1px solid #78978a;border-radius:7px;margin-top:8px}
+.launch-plan input[type=checkbox]{accent-color:#087653;width:18px;height:18px;vertical-align:middle}
+.launch-plan output{display:block;font-weight:700;margin:12px 0}
+.launch-plan pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;color:inherit;background:white;padding:12px}
+.launch-plan button,.launch-plan a{display:inline-block;font:inherit;font-weight:600;background:#11664f;color:white;padding:12px 16px;border-radius:9px;cursor:pointer;border:0;margin:8px 6px 0 0;text-decoration:none}
+.launch-plan button:disabled{opacity:.45;cursor:default}
+</style><script defer src="/assets/launch-plan.js"></script>
 </head>
 <body>
   <div class="shell">
@@ -112,6 +124,7 @@ main section.hero.flow-demo{display:grid;grid-template-columns:1.05fr 1fr;align-
  <div class="work-example"><div class="sample-title"><strong>Google Sheets · Example</strong><span>Sample data</span></div><div class="source-row"><div><b>A2</b>Morning</div><div><b>A3</b>Afternoon</div><div><b>A4</b>Evening</div></div>
  <div class="sample-output"><strong>Which session works for you?</strong><br>Morning &nbsp; · &nbsp; Afternoon &nbsp; · &nbsp; Evening</div><details><summary>What if the evening session changes?</summary>Replace Evening with Friday in the source column. In Preflight, look for one added choice (Friday), one removed choice (Evening) and two unchanged choices. Check the respondent preview after syncing.</details><small>Illustration only. No data is sent or changed.</small></div>
  <div class="flow-boundary"><strong>Independent product:</strong> FormSuite Choice Sync was previously listed as FormRanger Pro. It is not affiliated with New Visions Cloudlab's Form Ranger. <a class="btn btn-secondary" href="./support.html">Migration support</a></div></section>
+<section id="migration-pilot" class="launch-plan" data-launch-plan="pilot"><h2>Test a dropdown update on a copy</h2><p>Choose Choice Sync to preview a list from Sheets before updating a form. For seat limits, use FormGuard. Check existing section routing separately before changing your live choices.</p><div class="plan-grid"><label><input type="checkbox"> Duplicate the form. Put Morning and Afternoon in a test column without a header.</label><label><input type="checkbox"> Select that range and a dropdown question in Choice Sync. Preview both options before applying.</label><label><input type="checkbox"> Open the respondent preview. Confirm both choices and test any section routing.</label></div><output aria-live="polite"></output><a href="/formguard/google-forms-limit-signups-per-time-slot#capacity">Plan seat limits</a><a href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&utm_medium=site_cta&utm_campaign=choice_sync_install&utm_content=formranger-alternative-google-forms">Install FormSuite Choice Sync</a></section>
 
       <section class="section">
         <h2>Safe migration path</h2>
