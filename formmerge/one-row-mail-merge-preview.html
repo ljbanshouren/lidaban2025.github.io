@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-row mail merge preview for Google Sheets | FormSuite</title>
+<meta name="description" content="Test a personalized email for one spreadsheet row. Switch between an initial message, a manual follow-up and a confirmation before opening FormMerge.">
+<link rel="canonical" href="https://formsuite.dev/formmerge/one-row-mail-merge-preview">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/request-demo.css">
+<script defer src="/formsuite-tracking.js"></script><script defer src="/assets/request-demo.js"></script></head>
+<body><nav><a href="/"><strong>FormSuite</strong></a><a href="/formmerge/">FormMerge</a><a href="/pricing">Pricing</a></nav>
+<main><div class="intro"><div><small>GOOGLE SHEETS · SINGLE-ROW PREVIEW</small><h1>Preview a mail merge and follow-up</h1><p>Test a personalized email for one spreadsheet row. Switch between an initial message, a manual follow-up and a confirmation before opening FormMerge.</p>
+<label>Message<select id="kind"><option value="initial">Initial message</option><option value="reminder">Manual follow-up</option><option value="closed">Confirmation</option></select></label>
+<label>First name<input id="person" maxlength="65" value="Alex" autocomplete="off"></label><label>Topic<input id="topic" maxlength="160" value="your workshop place" autocomplete="off"></label><label>Reply by<input id="deadline" maxlength="65" value="Friday" autocomplete="off"></label></div>
+<aside><small>LOCAL PREVIEW · NO EMAIL SENT</small><pre id="message" aria-live="polite"></pre><div class="buttons"><button data-copy="message" type="button">Copy draft</button> <span id="message-feedback" role="status"></span><button id="reset">Clear fields</button></div><p id="review" class="quiet"></p></aside></div>
+<section><h2>Test with a single Google Sheets row</h2><ol><li>Use a copied sheet and one address you control. Map each field to the correct column.</li><li>Preview the subject and body in FormMerge. Replace any remaining placeholders before sending.</li><li>Send the test once. Verify the inbox and the row status. Review replies manually before preparing reminders.</li></ol>
+<p>This preview does not connect to Gmail, detect replies or schedule follow-ups.</p>
+<a class="primary" href="/formmerge/send-test-email-from-google-sheets-before-mail-merge">Run one test</a> · <a href="/formmerge/">View FormMerge Pro</a></section></main><footer><a href="/privacy">Privacy</a><a href="/formmerge/support">Help</a></footer></body></html>

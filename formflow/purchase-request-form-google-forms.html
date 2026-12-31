@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase request form for Google Forms | FormSuite</title>
+<meta name="description" content="Create a purchase request with a supplier, quantity and unit cost. Preview approval, calculate an example total and record the decision in Google Sheets.">
+<link rel="canonical" href="https://formsuite.dev/formflow/purchase-request-form-google-forms">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/request-demo.css">
+<script defer src="/formsuite-tracking.js"></script><script defer src="/assets/request-demo.js"></script></head>
+<body><nav><a href="/"><strong>FormSuite</strong></a><a href="/formflow/">FormFlow</a><a href="/pricing">Pricing</a></nav>
+<main><div class="intro"><div><small>FREE TEMPLATE · ONE REVIEWER</small><h1>Purchase request form for Google Forms</h1><p>Create a purchase request with a supplier, quantity and unit cost. Preview approval, calculate an example total and record the decision in Google Sheets.</p><a class="primary" href="#questions">Get the questions</a></div>
+<aside><small>INTERACTIVE EXAMPLE · PO-028</small><h2>Review the request</h2><dl><dt>Item</dt><dd>USB headsets · 12 × $35</dd><dt>Requested total</dt><dd>$420 USD · before tax</dd><dt>Reviewer</dt><dd>Operations lead</dd></dl><div class="buttons"><button data-result="Approved" class="primary">Approve</button><button data-result="Rejected" class="">Reject</button><button data-result="Pending" class="">Reset</button></div>
+<output id="decision" data-request="PO-028" data-approved="Move to your purchasing process. This preview has not placed an order." data-rejected="Ask the requester for a revised quote before resubmitting." data-pending="Verify the quote and cost center." aria-live="polite">Sample sheet · PO-028 · Pending</output>
+<p id="next-step" aria-live="polite">Verify the quote and cost center.</p><p class="quiet">Local example only. No email is sent and no form or spreadsheet is changed.</p></aside></div>
+<section id="questions"><h2>Questions to copy into a blank form</h2><pre id="prompts">1. Requester email — short answer
+2. Department or cost center — dropdown
+3. Supplier and item — short answer
+4. Quantity — number greater than zero
+5. Unit cost — number, zero or greater
+6. Currency — dropdown
+7. Business purpose — paragraph</pre><button data-copy="prompts" type="button">Copy questions</button> <span id="prompts-feedback" role="status"></span><p>For a sample sheet with quantity in D and unit cost in E, put =D2*E2 in a separate total column. Check your actual headers first. Keep currencies separate and confirm tax and shipping before approval. A reviewed request is not a purchase order.</p></section>
+<section><h2>Test an approval notification</h2><pre id="notice">Subject: Review PO-028
+
+Please check the quote for 12 headsets at $35 each. The subtotal is $420 before tax. Confirm the budget code before deciding.</pre><button data-copy="notice" type="button">Copy notification</button> <span id="notice-feedback" role="status"></span>
+<ol><li>Make a test form and link it to a private Google Sheet.</li><li>Set one reviewer in FormFlow and submit a fictional request.</li><li>Check the reviewer email. Test approval and rejection on different rows and verify both results.</li></ol>
+<div class="buttons"><a class="primary" href="/formflow/test-google-forms-approval-workflow-before-launch">Run the setup checklist</a><a href="/formflow/">FormFlow installation and compatibility</a></div></section><section><h2>More approval templates</h2><a href="/formflow/leave-request-form-google-forms">Leave request</a> · <a href="/formflow/meeting-request-form-workflow">Meeting request</a> · <a href="/formflow/approval-notification-email-template">Approval emails</a></section></main><footer><a href="/privacy">Privacy</a><a href="/formflow/support">Help</a></footer></body></html>
