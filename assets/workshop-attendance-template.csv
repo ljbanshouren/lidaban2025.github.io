@@ -1,0 +1,4 @@
+﻿Date,Session,Registration ID,Booking status,Checked in,Notes
+,Morning,REG-001,Confirmed,Yes,Example only
+,Morning,REG-002,Waitlisted,No,Not a confirmed seat
+,Afternoon,REG-003,Confirmed,No,Remove these example rows before use
