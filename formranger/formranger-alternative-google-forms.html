@@ -31,7 +31,7 @@
           "description": "A migration-focused comparison of the legacy Form Ranger workflow, Apps Script, and FormSuite Choice Sync for updating Google Forms choices from Google Sheets.",
           "author": { "@type": "Organization", "name": "FormSuite" },
           "publisher": { "@type": "Organization", "name": "FormSuite" },
-          "dateModified": "2026-08-23",
+          "dateModified": "2027-01-02",
           "mainEntityOfPage": "https://formsuite.dev/formranger/formranger-alternative-google-forms.html"
         },
         {
@@ -121,8 +121,25 @@ main section.hero.flow-demo{display:grid;grid-template-columns:1.05fr 1fr;align-
     <main>
       <section class="hero flow-demo"><div class="flow-copy"><span class="eyebrow">FormSuite Choice Sync</span><h1>A Form Ranger alternative for Google Forms</h1><p>Use a Google Sheets column to update dropdown, multiple choice or checkbox options. Preview exactly what will change before updating a copied form.</p>
  <div class="hero-actions"><a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&utm_medium=site_cta&utm_campaign=choice_sync_install&utm_content=formranger-alternative-google-forms">Install FormSuite Choice Sync</a><a class="btn btn-secondary" href="./test-google-forms-dynamic-choices-before-launch.html">Run the copied-form test</a></div><a href="../formguard/google-forms-limit-signups-per-time-slot.html">Need a seat limit per time slot?</a></div>
- <div class="work-example"><div class="sample-title"><strong>Google Sheets · Example</strong><span>Sample data</span></div><div class="source-row"><div><b>A2</b>Morning</div><div><b>A3</b>Afternoon</div><div><b>A4</b>Evening</div></div>
- <div class="sample-output"><strong>Which session works for you?</strong><br>Morning &nbsp; · &nbsp; Afternoon &nbsp; · &nbsp; Evening</div><details><summary>What if the evening session changes?</summary>Replace Evening with Friday in the source column. In Preflight, look for one added choice (Friday), one removed choice (Evening) and two unchanged choices. Check the respondent preview after syncing.</details><small>Illustration only. No data is sent or changed.</small></div>
+ <div class="work-example"><div class="sample-title"><strong>Google Sheets · Example</strong><span>Sample data</span></div><div class="source-row"><div><b>A2</b>Morning</div><div><b>A3</b>Afternoon</div><div><b>A4</b><span id="demo-a4-cell">Evening</span></div></div>
+ <div class="sample-output"><strong>Which session works for you?</strong><br><span id="demo-choices-list">Morning &nbsp; · &nbsp; Afternoon &nbsp; · &nbsp; Evening</span></div>
+ <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><button type="button" id="demo-diff-toggle" class="btn btn-secondary" style="padding:6px 12px;font-size:13px;min-height:36px;">Preview editing A4: Evening → Friday</button></div>
+ <div id="demo-diff-panel" aria-live="polite" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:#ffffff;border:1px solid #cedcec;font-size:13.5px;line-height:1.55;"><strong>Preflight diff preview:</strong> <span style="color:#17614b;font-weight:600;">+1 added (Friday)</span> · <span style="color:#a61d24;font-weight:600;">-1 removed (Evening)</span> · <span>2 unchanged (Morning, Afternoon)</span>. Approve the diff before syncing, then check respondent preview.</div>
+ <details><summary>What if the evening session changes?</summary>Replace Evening with Friday in the source column. In Preflight, look for one added choice (Friday), one removed choice (Evening) and two unchanged choices. Check the respondent preview after syncing.</details><small>Illustration only. No data is sent or changed.</small></div>
+ <script>
+ (function(){
+   var btn=document.getElementById('demo-diff-toggle'),cell=document.getElementById('demo-a4-cell'),list=document.getElementById('demo-choices-list'),panel=document.getElementById('demo-diff-panel');
+   if(!btn||!cell||!list||!panel)return;
+   var edited=false;
+   btn.addEventListener('click',function(){
+     edited=!edited;
+     cell.textContent=edited?'Friday':'Evening';
+     list.innerHTML=edited?'Morning &nbsp; · &nbsp; Afternoon &nbsp; · &nbsp; <strong>Friday</strong>':'Morning &nbsp; · &nbsp; Afternoon &nbsp; · &nbsp; Evening';
+     panel.style.display=edited?'block':'none';
+     btn.textContent=edited?'Reset A4 back to Evening':'Preview editing A4: Evening \u2192 Friday';
+   });
+ })();
+ </script>
  <div class="flow-boundary"><strong>Independent product:</strong> FormSuite Choice Sync was previously listed as FormRanger Pro. It is not affiliated with New Visions Cloudlab's Form Ranger. <a class="btn btn-secondary" href="./support.html">Migration support</a></div></section>
 <section id="migration-pilot" class="launch-plan" data-launch-plan="pilot"><h2>Test a dropdown update on a copy</h2><p>Choose Choice Sync to preview a list from Sheets before updating a form. For seat limits, use FormGuard. Check existing section routing separately before changing your live choices.</p><div class="plan-grid"><label><input type="checkbox"> Duplicate the form. Put Morning and Afternoon in a test column without a header.</label><label><input type="checkbox"> Select that range and a dropdown question in Choice Sync. Preview both options before applying.</label><label><input type="checkbox"> Open the respondent preview. Confirm both choices and test any section routing.</label></div><output aria-live="polite"></output><a href="/formguard/google-forms-limit-signups-per-time-slot#capacity">Plan seat limits</a><a href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&utm_medium=site_cta&utm_campaign=choice_sync_install&utm_content=formranger-alternative-google-forms">Install FormSuite Choice Sync</a></section>
 
