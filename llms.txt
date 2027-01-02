@@ -86,10 +86,22 @@ FormFlow focuses on small Google Forms approval workflows: select the linked res
 - Privacy: https://formsuite.dev/privacy.html
 - Terms: https://formsuite.dev/terms.html
 
-Last updated: 2026-12-05
+Last updated: 2027-01-02
 
-## New landing pages (2026-09)
+## Approval workflow templates and pricing comparisons (2026-12 / 2027-01)
 
+- Form Approvals pricing vs. FormFlow (free limits, annual plans, and interactive usage estimator): https://formsuite.dev/formflow/form-approvals-alternative.html
+- Meeting request approval workflow template: https://formsuite.dev/formflow/meeting-request-form-workflow.html
+- Leave request approval workflow template: https://formsuite.dev/formflow/leave-request-form-google-forms.html
+- Purchase request approval workflow template: https://formsuite.dev/formflow/purchase-request-form-google-forms.html
+- Approval notification email template: https://formsuite.dev/formflow/approval-notification-email-template.html
+
+## Additional competitor alternatives and operational guides
+
+- FormRanger alternative (Choice Sync — sheet-to-form dropdown refresh): https://formsuite.dev/formranger/formranger-alternative-google-forms.html
+- FormRanger alternative (FormGuard — per-choice seat limits & close messages): https://formsuite.dev/formguard/formranger-alternative-google-forms.html
+- Google Forms seat & waitlist limit calculator: https://formsuite.dev/formguard/google-forms-limit-signups-per-time-slot.html
+- One-row mail merge preview (FormMerge): https://formsuite.dev/formmerge/one-row-mail-merge-preview.html
 - FormGuard for Schools (district pricing + DPA): https://formsuite.dev/formguard/schools.html
 - Time slot sign-up with limits (Choice Sync + FormGuard combo): https://formsuite.dev/formranger/google-forms-time-slot-sign-up-limits.html
 - Choice Eliminator alternative: https://formsuite.dev/formranger/choice-eliminator-alternative-google-forms.html

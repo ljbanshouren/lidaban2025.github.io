@@ -29,6 +29,7 @@
       "description": "A comparison page for users who need a lightweight Google Forms approval workflow with email decision links and Google Sheets status tracking.",
       "author": { "@type": "Organization", "name": "FormSuite" },
       "publisher": { "@type": "Organization", "name": "FormSuite" },
+      "dateModified": "2027-01-02",
       "mainEntityOfPage": "https://formsuite.dev/formflow/form-approvals-alternative.html"
     }
   </script>
@@ -122,6 +123,43 @@
         </tbody>
       </table></div>
       <p>Form Approvals figures are from its <a href="https://formapprovals.com/pricing">public pricing page</a>. Confirm current terms there before buying; no other competitor plan limits are assumed here.</p>
+
+      <div id="approval-cost-calculator" class="card" style="margin:1.25rem 0;padding:1.25rem;border:1px solid #d7dce8;border-radius:12px;">
+        <div class="pill">Interactive usage estimator</div>
+        <h3 style="margin-top:.5rem;">Estimate your Google Forms approval usage &amp; annual cost</h3>
+        <p style="margin-bottom:.75rem;">Test the 50-run free boundary before installing. Approval runs and total form responses are different billing units.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem;" role="group" aria-label="Quick usage presets">
+          <button type="button" class="btn btn-secondary" data-preset-sub="20" data-preset-pct="100" data-preset-admins="1" style="padding:.35rem .7rem;font-size:.875rem;">20/mo (Small team)</button>
+          <button type="button" class="btn btn-secondary" data-preset-sub="50" data-preset-pct="100" data-preset-admins="1" style="padding:.35rem .7rem;font-size:.875rem;">50/mo (FormFlow Free max)</button>
+          <button type="button" class="btn btn-secondary" data-preset-sub="51" data-preset-pct="100" data-preset-admins="1" style="padding:.35rem .7rem;font-size:.875rem;">51/mo (Over free limit)</button>
+          <button type="button" class="btn btn-secondary" data-preset-sub="120" data-preset-pct="40" data-preset-admins="1" style="padding:.35rem .7rem;font-size:.875rem;">120 forms, 40% need approval</button>
+        </div>
+        <div class="grid" style="gap:.85rem;margin-bottom:1rem;">
+          <label style="display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.92rem;">
+            Monthly form submissions
+            <input id="calc-submissions" type="number" min="1" max="50000" value="50" style="padding:.5rem .65rem;border:1px solid #c5cce0;border-radius:8px;font-size:1rem;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.92rem;">
+            % triggering an approval run
+            <input id="calc-trigger-pct" type="number" min="1" max="100" value="100" style="padding:.5rem .65rem;border:1px solid #c5cce0;border-radius:8px;font-size:1rem;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.92rem;">
+            Admins configuring flows
+            <input id="calc-admins" type="number" min="1" max="100" value="1" style="padding:.5rem .65rem;border:1px solid #c5cce0;border-radius:8px;font-size:1rem;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.92rem;">
+            Approval levels (1–5)
+            <input id="calc-levels" type="number" min="1" max="5" value="2" style="padding:.5rem .65rem;border:1px solid #c5cce0;border-radius:8px;font-size:1rem;">
+          </label>
+        </div>
+        <div id="calc-output" aria-live="polite" style="padding:.9rem 1rem;border-radius:10px;background:#f5f7fc;border:1px solid #dde3f0;">
+          <p style="margin:0 0 .4rem;"><strong>Estimated monthly approval runs:</strong> <span id="out-runs">50</span> runs/mo (from <span id="out-subs">50</span> submissions; <span id="out-levels">2</span> approval levels)</p>
+          <p style="margin:0 0 .4rem;"><strong>FormFlow fit:</strong> <span id="out-ff-plan">Free ($0/year) — within the 50 approval flow runs/month free limit (up to 5 levels, unlimited approvers &amp; requesters).</span></p>
+          <p style="margin:0 0 .4rem;"><strong>Form Approvals public reference:</strong> <span id="out-fa-ref">50 submissions/mo exceeds the 20 responses/month public free tier; Individual plan is listed at $96 for 12 months (verify multi-admin or higher-tier terms on Form Approvals pricing page).</span></p>
+          <p style="margin:0;font-size:.86rem;color:#4a5568;">Note: FormFlow counts approval flow runs; Form Approvals counts responses. Complete one copied-form approval test and confirm the installed version supports activation before paying.</p>
+        </div>
+      </div>
+
       <div class="grid">
         <article class="card"><h3>Small workflow first</h3><p>Use FormFlow to prove the basic path: submission, reviewer email, decision link, and Sheet status update.</p></article>
         <article class="card"><h3>Upgrade only when needed</h3><p>If your process later needs signatures, document generation, dashboards, or high-volume administration, a broader workflow platform may make sense.</p></article>
@@ -173,6 +211,65 @@
 
     <footer class="footer"><a href="../index.html#products">Add-ons</a> | <a href="./index.html">FormFlow</a> | <a href="./support.html">Support</a><br>&copy; 2026 FormSuite. Google Workspace trademarks belong to Google LLC. Form Approvals is a trademark or product name of its respective owner.</footer>
   </div>
+  <script>
+    (function () {
+      var subEl = document.getElementById('calc-submissions');
+      var pctEl = document.getElementById('calc-trigger-pct');
+      var adminEl = document.getElementById('calc-admins');
+      var lvlEl = document.getElementById('calc-levels');
+      if (!subEl || !pctEl || !adminEl || !lvlEl) return;
+
+      function clamp(val, min, max, fallback) {
+        var n = parseInt(val, 10);
+        if (isNaN(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function updateCalc() {
+        var subs = clamp(subEl.value, 1, 50000, 50);
+        var pct = clamp(pctEl.value, 1, 100, 100);
+        var admins = clamp(adminEl.value, 1, 100, 1);
+        var levels = clamp(lvlEl.value, 1, 5, 2);
+        var runs = Math.ceil((subs * pct) / 100);
+
+        document.getElementById('out-runs').textContent = String(runs);
+        document.getElementById('out-subs').textContent = String(subs);
+        document.getElementById('out-levels').textContent = String(levels);
+
+        var ffPlanEl = document.getElementById('out-ff-plan');
+        if (runs <= 50) {
+          ffPlanEl.textContent = 'Free ($0/year) — within the 50 approval flow runs/month free limit (up to 5 levels, unlimited approvers & requesters, $0 per-approver fees).';
+        } else {
+          var ffTotal = admins * 79;
+          ffPlanEl.textContent = 'Pro ($' + ffTotal + '/year for ' + admins + ' admin' + (admins > 1 ? 's' : '') + ' at $79/year per admin) — unlimited approval flow runs, up to 5 levels, unlimited approvers & requesters.';
+        }
+
+        var faRefEl = document.getElementById('out-fa-ref');
+        if (subs <= 20) {
+          faRefEl.textContent = subs + ' submissions/mo is within the 20 responses/month public free limit. Confirm multi-level or feature limits on Form Approvals pricing page.';
+        } else if (admins === 1) {
+          faRefEl.textContent = subs + ' submissions/mo exceeds the 20 responses/month public free tier; Individual plan is listed at $96 for 12 months. Verify current response caps and terms on Form Approvals pricing page.';
+        } else {
+          faRefEl.textContent = subs + ' submissions/mo with ' + admins + ' admins exceeds the 20 responses/month public free tier (Individual is listed at $96/12 months; verify current team/multi-admin pricing on Form Approvals pricing page).';
+        }
+      }
+
+      [subEl, pctEl, adminEl, lvlEl].forEach(function (el) {
+        el.addEventListener('input', updateCalc);
+      });
+
+      document.querySelectorAll('#approval-cost-calculator [data-preset-sub]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          subEl.value = btn.getAttribute('data-preset-sub');
+          pctEl.value = btn.getAttribute('data-preset-pct');
+          adminEl.value = btn.getAttribute('data-preset-admins');
+          updateCalc();
+        });
+      });
+
+      updateCalc();
+    })();
+  </script>
   <script src="/formsuite-tracking.js" defer data-endpoint="https://script.google.com/macros/s/AKfycby2VDJIP5BxDK2oF6-pbQzmSeQgzVnRWEg2uf5W9HX_-7H8r366ZCluO7cfsru-iTtgkQ/exec"></script>
 </body>
 </html>
